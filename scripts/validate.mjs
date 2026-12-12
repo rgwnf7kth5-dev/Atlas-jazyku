@@ -73,7 +73,7 @@ if (pd.radky.some(r => !(Number.isInteger(r[0]) && r[0] >= -1 && r[0] <= 6))) ch
   let spatne = 0;
   for (const r of pd.radky.concat(Object.values(pd.atlasCldr || {}).map(x => [,,,,,,,,,,,,, x[0], x[1]]))) {
     for (const k of (r[13] || "").split(" ").filter(Boolean)) if (!pd.pisma || !pd.pisma.cs[k] || !pd.pisma.en[k]) spatne++;
-    for (const x of (r[14] || "").split(" ").filter(Boolean)) if (!/^[A-Z]{2}[123]$/.test(x) || !pd.staty.cs[x.slice(0, 2)]) spatne++;
+    for (const x of (r[14] || "").split(" ").filter(Boolean)) if (!/^[A-Z]{2}[1234]$/.test(x) || !pd.staty.cs[x.slice(0, 2)]) spatne++;
   }
   if (spatne) chyby.push(`data/podrobnosti.json: ${spatne} neplatných údajů o písmu nebo úředním statusu – spusť node scripts/podrobnosti.mjs`);
 }
@@ -204,6 +204,13 @@ if (pd.uzly.length !== pd.nad.length) chyby.push("data/podrobnosti.json: strom p
       if (!j[l] || !j[l][k]) chyby.push(`data/vymyslene.json: „${j.id}“ nemá ${l}.${k}`);
   }
   for (const id of Object.keys(v.stopy || {})) if (!ids.size || !jazyky.some(x => x.id === id)) chyby.push(`data/vymyslene.json: stopa u neznámého jazyka „${id}“`); }
+{ const d = json("data/karty-rozsah.json"), ids = new Set(jazyky.map(j => j.id)), kody = new Set(glottolog.body.map(b => b[6]));   // rozsah údajů karet
+  for (const id of d.vitalitaCast.concat(d.souhrnne)) if (!ids.has(id)) chyby.push(`data/karty-rozsah.json: jazyk „${id}“ v atlasu není`);
+  for (const k of Object.keys(d.komentare)) if (!kody.has(k)) chyby.push(`data/karty-rozsah.json: tečka „${k}“ v rejstříku není`);
+  const op = json("data/uredni-opravy.json");
+  for (const [k, st] of Object.entries(op)) { if (k.startsWith("_")) continue;
+    if (!kody.has(k)) chyby.push(`data/uredni-opravy.json: tečka „${k}“ v rejstříku není`);
+    for (const [z, o] of Object.entries(st)) if (!/^[A-Z]{2}$/.test(z) || !(o.stav == null || [1, 2, 3, 4].includes(o.stav)) || !o.zdroj || !o.overeno) chyby.push(`data/uredni-opravy.json: ${k} ${z} – chybí stav, zdroj nebo datum ověření`); } }
 { const nareci = json("data/nareci.json"), jmena = new Set(Object.values(nareci).join("|").split("|"));   // nářečí a jejich české názvy
   for (const k of Object.keys(json("data/nareci-cs.json"))) if (!k.startsWith("_") && !jmena.has(k)) chyby.push(`data/nareci-cs.json: nářečí „${k}“ v Glottologu není`); }
 { const kody = new Set(glottolog.body.map(b => b[6]));   // opravy poloh jen pro tečky, které v Glottologu jsou

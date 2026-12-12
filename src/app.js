@@ -571,7 +571,7 @@ function kartaDotazu(d){
     titul = t("dotazZeme", {z: STATY_VSE[T.lang][n] || n});
     popis = body.length ? t("dotazPocet", {n: cislo(body.length) + " " + tvar(body.length, T.jazyk)}) : U.zemeBezKodu;
   } else if (d.typ === "skupina") {
-    const n = d.body.filter(function(i){ return !skryty[i]; }).length;
+    const n = d.body.filter(function(i){ return !skryty[i]; }).length + (d.koren && d.body.length ? atlasBezTecky(B[d.body[0]][3]).length : 0);
     titul = t(d.koren ? "dotazRodina" : "dotazVetev", {r: nazevSkupiny(d.u)});
     popis = t("dotazPocet", {n: cislo(n) + " " + tvar(n, T.jazyk)});
     if (!d.koren) { let k = d.u; while (PD.nad[k] >= 0) k = PD.nad[k]; popis += " · " + t("dotazVRodine", {r: nazevSkupiny(k)}); }
@@ -594,10 +594,13 @@ function kartaDotazu(d){
   return el;
 }
 /* jazyky, které odpověď na dotaz zahrnuje (pro polici místo hledání podle textu) */
+/* karty atlasu bez vlastní tečky (srbština, chorvatština, hmongština) patřící do rodiny f – počítají se k rodině všude stejně:
+   v seznamu, v čipu rodiny i v odpovědi na dotaz (audit 12. 12. 2026: čip 586 × seznam 588) */
+function atlasBezTecky(f){ return JAZYKY.filter(function(j){ return !(BOD_ATLASU[j.id] >= 0) && RODINA_ATLASU[j.id] === f && !atlasSkryty(j); }); }
 function bodyDotazu(d){
   if (!d) return null;
   if (d.typ === "zeme") return {body: new Set(bodyVeStatu(d.f.properties.name) || []), atlas: new Set((V_ZEMI[d.f.properties.name] || []).map(function(j){ return j.id; }))};
-  if (d.typ === "skupina") return {body: new Set(d.body), atlas: new Set()};
+  if (d.typ === "skupina") return {body: new Set(d.body), atlas: new Set(d.koren && d.body.length ? atlasBezTecky(B[d.body[0]][3]).map(function(j){ return j.id; }) : [])};
   if (d.typ === "eu") return d.staty ? {body: new Set(d.body), atlas: new Set()} : {body: new Set(), atlas: new Set(EU_JAZYKY)};
   if (d.typ === "srovnani") return {body: new Set(), atlas: new Set([d.a.id, d.b.id])};
   if (d.typ === "jazyk") return {body: new Set(), atlas: new Set([d.j.id])};
@@ -3322,8 +3325,11 @@ function kodVyberu(){
 function zapisOdkaz(){
   const k = kodVyberu();
   if (decodeURIComponent(location.hash.slice(1)) === k) return;
-  try { history.replaceState(null, "", location.pathname + location.search + (k ? "#" + k : "")); obnovOdkazJinam(); } catch (e) {}
+  /* nový výběr (karta, srovnání) i jeho zavření je krok v historii, takže Zpět a Vpřed v prohlížeči vracejí předchozí výběr
+     (audit 12. 12. 2026; dřív replaceState – Zpět vedlo rovnou pryč ze stránky). V artefaktu se historie nemění. */
+  try { history[ARTEFAKT || ctuOdkaz ? "replaceState" : "pushState"](null, "", location.pathname + location.search + (k ? "#" + k : "")); obnovOdkazJinam(); } catch (e) {}
 }
+let ctuOdkaz = false;
 function zrusFiltry(){                    /* odkaz na jazyk, který filtr schovává: filtry pryč */
   rezimZnak = "vse"; povoleneStupne = new Set(VSECHNY_STUPNE);
   try { localStorage.removeItem("atlas-znakove"); localStorage.removeItem("atlas-vitalita"); } catch (e) {}
@@ -3366,7 +3372,11 @@ function prectiOdkaz(){
   if (PODLE_ID[h]) { if (atlasSkryty(PODLE_ID[h])) zrusFiltry(); vyber(h); }
   else if (PODLE_KODU.has(h)) { const i = PODLE_KODU.get(h); if (skryty[i]) zrusFiltry(); vyberBod(i); }
 }
-window.addEventListener("hashchange", prectiOdkaz);
+window.addEventListener("hashchange", function(){ ctuOdkaz = true; try { prectiOdkaz(); } finally { ctuOdkaz = false; } });
+window.addEventListener("popstate", function(){          // Zpět na adresu bez výběru: zavřít kartu
+  if (location.hash.length > 1 || !kodVyberu()) return;
+  ctuOdkaz = true; try { odznac(); } finally { ctuOdkaz = false; }
+});
 const tlSdilet = $("k-sdilet"), zkopirovano = $("k-zkopirovano");
 if (ARTEFAKT) tlSdilet.hidden = true;       // v náhledu artefaktu by odkaz vedl na náhled, ne na web
 let casZkopirovano = 0;
@@ -3520,10 +3530,12 @@ function ukazKartu(j){
   cestaRodokmenu(bodJ);
   stitek(znakAtlas ? T.uzivateluZnak : T.mluvcich, pocetMluvcich(j.mlu), null, T.odhad);
   stitek(T.rodina, j.rod);
-  if (stupenJ >= 0) stitek(T.vitalita, (znakAtlas ? T.aesZnak : T.aes)[stupenJ][0], stupenJ);
+  const rz = rozsahKarty(j.id, bodJ);
+  if (stupenJ >= 0) stitek(T.vitalita, (znakAtlas ? T.aesZnak : T.aes)[stupenJ][0], stupenJ, rz.cast ? T.vitCastStitek : rz.souhrn ? T.vitVarietaStitek : null);
 
   const fakt = prvek("section", "fakt-oddil");
   fakt.appendChild(prvek("p", "fakt", j.fakt));
+  if (rz.souhrn) fakt.appendChild(prvek("p", "pozn k-rozsah", t("kartaVarieta", {x: jmenoZaznamu(bodJ)})));
   if (VYMYSLENE.stopy[j.id]) fakt.appendChild(prvek("p", "stopa", "✦ " + VYMYSLENE.stopy[j.id][T.lang]));   // stopa k Bráně („mellon“)
   let kde = null;
   const jmena = j.zeme.map(nazevZeme);
@@ -3553,20 +3565,27 @@ function ukazKartu(j){
   zalozky([
     {nazev: T.zalozkaZajimavost, uzly: [fakt, tlacitkoPutovani(j.id), (function(){ const c = BOD_ATLASU[j.id] != null ? civPodleTecky(BOD_ATLASU[j.id]) : null; return c ? tlacitkoCivilizace(c) : null; })(),   /* jazyk z atlasu se stránkou civilizace (čeština → Slované) */
       kde, oddilMluvciAtlas(j, bodJ, znakAtlas), oddilUredni(BOD_ATLASU[j.id], j.id), oddilPisma(BOD_ATLASU[j.id], j.id), oddilNareci(BOD_ATLASU[j.id])]},
-    {nazev: T.vitalita, uzly: [stupenJ >= 0 ? oddilVitality(stupenJ, znakAtlas) : null]},
+    {nazev: T.vitalita, uzly: [stupenJ >= 0 ? oddilVitality(stupenJ, znakAtlas, rz, bodJ) : null]},
     {nazev: T.zalozkaStavba, uzly: [oddilTypologie(BOD_ATLASU[j.id])]},
     {nazev: T.zalozkaPribuzni, uzly: [pribuzni, tlacitkoRodokmenu(BOD_ATLASU[j.id])]}
   ]);
 }
 /* vitalita jazyka: pruh se šesti stupni UNESCO v barvě stupně, název, vysvětlení a zdroj */
-function oddilVitality(stupen, znak){
+function oddilVitality(stupen, znak, rz, bod){
   const o = oddil(T.ohrozeni), popis = (znak ? T.aesZnak : T.aes)[stupen];
   const m = prvek("div", "ohrozeni");
   m.style.setProperty("--vit-barva", promennaVitality(stupen));
   m.setAttribute("role", "img"); m.setAttribute("aria-label", popis[0] + " (" + Math.min(stupen + 1, 6) + "/6)");
   for (let k = 0; k < 6; k++) m.appendChild(prvek("i", k <= Math.min(stupen, 5) ? "plny" : null));
   const p = prvek("p"); p.appendChild(prvek("span", "ohrozeni-nazev", popis[0])); p.appendChild(document.createTextNode(" – " + popis[1]));
-  o.appendChild(m); o.appendChild(p); o.appendChild(prvek("p", "pozn", T.vitalitaZdroj));
+  o.appendChild(m); o.appendChild(p);
+  if (rz) {          /* čeho se hodnocení týká: jen části variet, jedné variety souhrnné karty, užívání jen jako druhého jazyka; a původní komentář zdroje */
+    if (rz.cast) o.appendChild(prvek("p", "pozn k-rozsah", T.vitCast));
+    else if (rz.souhrn) o.appendChild(prvek("p", "pozn k-rozsah", t("kartaVarieta", {x: jmenoZaznamu(bod)})));
+    if (/second language only/i.test(rz.komentar)) o.appendChild(prvek("p", "pozn k-rozsah", T.vitDruhy));
+    if (rz.komentar) { const pk = prvek("p", "pozn k-podklad", t("vitPodklad", {x: rz.komentar})); o.appendChild(pk); }
+  }
+  o.appendChild(prvek("p", "pozn", T.vitalitaZdroj));
   const v = prvek("button", "odkaz-o-datech vs-odkaz", T.vitStranka.odkazKarta); v.type = "button";
   v.addEventListener("click", otevriStrankuVitality); o.appendChild(v);
   return o;
@@ -3620,7 +3639,8 @@ function oddilUredni(i, id){
   });
   if (polozky.length > 16) ul.appendChild(prvek("li", "vic", t("aDalsich", {n: polozky.length - 16})));
   o.appendChild(ul);
-  o.appendChild(prvek("p", "pozn", polozky.some(function(x){ return +x.slice(2) > 1; }) ? T.uredniPozn : T.uredniZdroj));
+  o.appendChild(prvek("p", "pozn", polozky.some(function(x){ const n = +x.slice(2); return n === 2 || n === 3; }) ? T.uredniPozn : T.uredniZdroj));
+  if (polozky.some(function(x){ return +x.slice(2) === 4; })) o.appendChild(prvek("p", "pozn", T.uredniZvlastni));
   return o;
 }
 function oddil(nadpisText){ const o = prvek("section"); o.appendChild(prvek("h3", null, nadpisText)); return o; }
@@ -3701,7 +3721,7 @@ function ukazKartuBodu(i){
   { const c = civPodleTecky(i); if (c) prehled.push(tlacitkoCivilizace(c)); }   /* jazyk starověké civilizace: odkaz na její stránku */
   { const p = tlacitkoPutovaniBodu(i); if (p) prehled.push(p); }   /* tečka, ke které patří putování bez karty atlasu (aramejština) */
   if (znak) { const o = oddil(T.znakovyCo); o.appendChild(prvek("p", null, T.znakovyVysvetleni)); prehled.push(o); }
-  if (r[0] >= 0) prehled.push(oddilVitality(r[0], znak));
+  if (r[0] >= 0) prehled.push(oddilVitality(r[0], znak, rozsahKarty(null, i), i));
   const staty = BEZ_POLOHY[i] ? [] : (r[3] || "").split(" ").filter(Boolean);
   if (BEZ_POLOHY[i]) { const o = oddil(T.kdeMluviTecka); o.appendChild(prvek("p", null, t("bezDomovaText", {a: jmenoBodu(i)}))); prehled.push(o); }
   if (staty.length) {
@@ -4255,6 +4275,7 @@ function prelozStranku(){
   $("tl-o-datech-text").textContent = T.oDatech.odkaz;
   obnovLegenduVitality();
   /* samostatné stránky jazyků (jen na webu, artefakt ani soubor z disku je nemají) */
+  { const zk = $("zaloha-katalog"); if (zk) zk.hidden = true; }      // program běží: záložní odkaz na textový katalog není potřeba
   const oj = $("odkaz-jazyky");
   oj.hidden = ARTEFAKT || location.protocol === "file:";
   oj.textContent = T.stranky.vsechnyOdkaz;
@@ -5439,6 +5460,14 @@ function pocetRodin(){                          /* rodiny a izolované jazyky me
    které se tím písmem píší podle Unicode CLDR (doložené r[13], jinak odhad r[15]); barva je skupina písma jako v legendě.
    Popisky jsou ukázky znaků psané písmem samým; klepnutí na popisek otevře kartu písma. Data jsou v data/pisma.json. */
 const PISMA_SVETA = doplnJazyky(/*__PISMA__*/null || []);
+/* rozsah údajů karet (audit 12. 12. 2026): u kterých karet se vitalita týká jen části variet, které karty shrnují skupinu,
+   ale rejstříkové údaje berou od jedné variety, a původní komentáře Glottologu k hodnocení vitality */
+const ROZSAH = /*__ROZSAH__*/null || {vitalitaCast: [], souhrnne: [], komentare: {}};
+function rozsahKarty(id, i){
+  return {cast: ROZSAH.vitalitaCast.indexOf(id) >= 0, souhrn: i >= 0 && ROZSAH.souhrnne.indexOf(id) >= 0,
+          komentar: i >= 0 ? ROZSAH.komentare[REJSTRIK.g[i]] || "" : ""};
+}
+function jmenoZaznamu(i){ const a = jmenoBodu(i), b = B[i][0]; return a !== b ? a + zavorka(b) : b; }
 const KOD_PISMA = {};
 PISMA_SVETA.forEach(function(p, k){ p.kody.forEach(function(c){ KOD_PISMA[c] = k; }); });
 let pismaTecek = null, pismaStitky = [], fontyPisem = false;
@@ -6247,6 +6276,7 @@ const IK = function(id){ return '<svg aria-hidden="true"><use href="#i-' + id + 
   }
   function obnov(){
     const n = {}; for (let i = 0; i < POCET_B; i++) if (!skryty[i]) n[B[i][3]] = (n[B[i][3]] || 0) + 1;
+    poradi.forEach(function(f){ n[f] = (n[f] || 0) + atlasBezTecky(f).length; });
     const text = $("hledej").value.trim();
     if (vybrana >= 0 && text !== velke(REJSTRIK.rr[vybrana])) vybrana = -1;       // hledání se mezitím změnilo
     Array.prototype.forEach.call(misto.children, function(b){
@@ -6498,7 +6528,7 @@ function rozlijMalbu(el, staraSrc){
   document.addEventListener("click", function(e){ const el = e.target.closest && e.target.closest(SEL); if (el && el.closest(".s-jezdcem")) el.classList.remove("vlity"); }, true);
 })();
 
-prectiOdkaz();                              // otevřeno přes odkaz na jazyk
+ctuOdkaz = true; try { prectiOdkaz(); } finally { ctuOdkaz = false; }       // otevřeno přes odkaz na jazyk (čtení adresy nepřidává krok do historie)
 if (!globusOk) {
   [platno, podklad, platnoGl, platnoPopisky].forEach(function(c){ c.hidden = true; });
   $("hud").hidden = true; $("napoveda").hidden = true; $("vypadek").hidden = false; }

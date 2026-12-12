@@ -1746,3 +1746,12 @@ html[lang="en"] .do-ceka-otazka{quotes:"“" "”"} html[lang="it"] .do-ceka-ota
 #tl-nahoda.nic{animation:nahoda-nic .35s}
 @keyframes nahoda-nic{25%{transform:translateX(-4px)} 75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){ #tl-nahoda.nic{animation:none} }
+
+/* audit 12. 12. 2026: poznámka o rozsahu údajů karty (souhrnná karta, vitalita jen části variet) a původní komentář zdroje */
+.k-rozsah{margin-top:8px; padding:7px 10px; border-inline-start:3px solid var(--akcent, var(--cyan)); background:color-mix(in srgb, var(--text) 4%, transparent); border-radius:0 8px 8px 0; color:var(--text2)}
+.k-podklad{font-style:italic; unicode-bidi:plaintext}
+
+/* záložní odkaz na textový katalog (audit 12. 12. 2026): ukáže se až po 8 s, pokud ho program do té doby neschoval (nenačetl se) */
+.zaloha-katalog{margin:0 12px; padding:8px 12px; text-align:center; font-size:.9rem; opacity:0; height:0; overflow:hidden; padding-block:0; animation:zaloha-ukaz 0s 8s forwards}
+.zaloha-katalog a{color:var(--cyan); font-weight:600}
+@keyframes zaloha-ukaz{to{opacity:1; height:auto; padding-block:8px}}

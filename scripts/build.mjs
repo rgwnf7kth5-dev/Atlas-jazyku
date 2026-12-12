@@ -19,6 +19,15 @@ const podrobnosti = json("data/podrobnosti.json");
 /* česká jména teček, která doplňují nebo opravují CLDR a Wikidata (data/jazyky-cs.json); platí pro aplikaci i statické stránky */
 { const jm = json("data/jazyky-cs.json"), kde = new Map(glottolog.body.map((b, i) => [b[6], i]));
   for (const [k, v] of Object.entries(jm)) if (!k.startsWith("_") && kde.has(k)) podrobnosti.radky[kde.get(k)][9] = v; }
+/* opravy úředního statusu z CLDR podle ústav a zákonů (data/uredni-opravy.json; audit 12. 12. 2026) – platí pro aplikaci i statické stránky */
+{ const op = json("data/uredni-opravy.json"), kde = new Map(glottolog.body.map((b, i) => [b[6], i]));
+  for (const [k, staty] of Object.entries(op)) {
+    if (k.startsWith("_")) continue;
+    if (!kde.has(k)) throw new Error("data/uredni-opravy.json: tečka " + k + " v rejstříku není");
+    const r = podrobnosti.radky[kde.get(k)], m = new Map((r[14] || "").split(" ").filter(Boolean).map(x => [x.slice(0, 2), x.slice(2)]));
+    for (const [st, o] of Object.entries(staty)) { if (o.stav == null) m.delete(st); else m.set(st, String(o.stav)); }
+    r[14] = Array.from(m, ([st, v]) => st + v).join(" ");
+  } }
 const rodinyCz = json("data/glottolog-families.cs.json");
 /* jazyky webu: čeština a angličtina jsou úplné; další (italština od 2. 10. 2026) se doplňují postupně a co v nich chybí,
    bere se z angličtiny – texty rozhraní po klíčích (spoj), data v prohlížeči (doplnJazyky v app.js) */
@@ -148,6 +157,7 @@ function skriptStranky(vychozi, artefakt) {
       .filter(j => !j.koncept || process.env.PUT_KONCEPTY)))                              //   do webu jde jen s PUT_KONCEPTY=1 (náhled)
     // cesty slov na glóbu (Příběhy)
     .replace("/*__PISMA__*/null", () => doSkriptu(json("data/pisma.json").pisma))   // vrstva Písma světa
+    .replace("/*__ROZSAH__*/null", () => { const d = json("data/karty-rozsah.json"); delete d._pozn; return doSkriptu(d); })   // rozsah údajů karet (vitalita části variet, souhrnné karty, komentáře AES)
     .replace("/*__KRAJINY__*/null", () => doSkriptuVse(json("data/krajiny.json")))   // klíče jsou id jazyků atlasu (i „de“, „it“), nezužovat
     .replace("/*__RELIEF__*/null", () => JSON.stringify("data:image/webp;base64," + fs.readFileSync(path.join(KOREN, "data/relief.webp")).toString("base64")))
     .replace("/*__TYPOLOGIE__*/null", () => { const d = json("data/typologie.json"), p = json("data/typologie-popis.json");   // typologické mapy (WALS)
@@ -178,6 +188,9 @@ function sestav(lang, { odkazy, artefakt }) {
   const T = UI[lang];
   // přepínač jazyků v záhlaví: odkaz na každou verzi (aktuální označí skript)
   const zastupne = { ...T, ...Object.fromEntries(JAZYKY_WEBU.map(l => ["odkaz" + l[0].toUpperCase() + l.slice(1), odkazy[l]])) };
+  // textový katalog jazyků jako záloha, když se hlavní program nenačte (audit 12. 12. 2026): skutečný odkaz přímo v HTML
+  const katalog = { cs: "jazyky/", it: "lingue/", de: "sprachen/", fr: "langues/" }[lang] || "languages/";
+  zastupne.odkazKatalog = artefakt ? WEB((lang === "cs" ? "/" : "/" + lang + "/") + katalog) : katalog;
   let html = telo.replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in zastupne)) throw new Error(`V šabloně je {{${k}}}, ale v src/ui/${lang}.json chybí.`);
     return escHtml(zastupne[k]);

@@ -8,6 +8,7 @@
 // jediná stránka a o jednotlivých jazycích nevěděl nic, protože se ukazují až po kliknutí.
 import fs from "node:fs";
 import path from "node:path";
+const ROZSAH = JSON.parse(fs.readFileSync(new URL("../data/karty-rozsah.json", import.meta.url), "utf8"));
 
 const escHtml = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const bezDiakritiky = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -319,7 +320,9 @@ ${dlazdice(serazene)}`;
       const udaje = [];
       if (j.mluvcich) udaje.push([znakovy ? S.uzivatelu : T.mluvcich, Math.round(j.mluvcich * 1e6) < 100 ? T.hrstka : lidi(lang, T, Math.round(j.mluvcich * 1e6)) + " (" + T.odhad + ")"]);
       if (P.rodina) udaje.push([T.rodina, P.rodina]);
-      if (r && r[0] >= 0) udaje.push([T.vitalita, (znakovy ? T.aesZnak : T.aes)[r[0]][0]]);
+      /* rozsah hodnocení vitality (audit 12. 12. 2026): u části karet se týká jen některých variet, u souhrnných karet jedné variety */
+      const pozVit = ROZSAH.vitalitaCast.includes(j.id) ? T.vitCastStitek : ROZSAH.souhrnne.includes(j.id) ? T.vitVarietaStitek : "";
+      if (r && r[0] >= 0) udaje.push([T.vitalita, (znakovy ? T.aesZnak : T.aes)[r[0]][0] + (pozVit ? (lang === "zh" ? "（" + pozVit + "）" : " (" + pozVit + ")") : "")]);
       const st = staty(j, lang), carka = lang === "zh" ? "、" : ", ", zav = x => lang === "zh" ? "（" + x + "）" : " (" + x + ")";   // čínsky plnošířková interpunkce
       if (st.length) udaje.push([znakovy ? S.kdeZnakuje : S.kdeMluvi, st.slice(0, 12).join(carka) + (st.length > 12 ? " " + S.aDalsi.replace("{n}", st.length - 12) : "")]);
       const cldr = r && (r[13] || r[14]) ? [r[13], r[14]] : podrobnosti.atlasCldr[j.id] || [];   // písmo a úřední status (CLDR)

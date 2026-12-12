@@ -1,0 +1,17 @@
+{
+ "_pozn": "Opravy úředního statusu převzatého z Unicode CLDR (glottocode tečky → stát → stupeň: 1 úřední, 2 de facto, 3 regionálně, 4 zvláštní status; null = vypustit). Každá oprava má zdroj a datum ověření. Build je použije na data/podrobnosti.json (aplikace i statické stránky).",
+ "stan1290": {
+  "DZ": {
+   "stav": 2,
+   "zdroj": "Ústava Alžírska (2020), čl. 3 a 4: národními a úředními jazyky jsou arabština a tamazight; francouzština se užívá v praxi bez zákonného statusu.",
+   "overeno": "2026-12-12"
+  }
+ },
+ "stan1318": {
+  "IL": {
+   "stav": 4,
+   "zdroj": "Základní zákon: Izrael – národní stát židovského národa (2018), čl. 4: jazykem státu je hebrejština, arabština má zvláštní status; dosavadní postavení arabštiny v praxi zůstává nedotčeno.",
+   "overeno": "2026-12-12"
+  }
+ }
+}
