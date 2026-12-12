@@ -437,7 +437,7 @@ je běžný přechod na jeho adresu** (odkaz v přepínači se `#odkazem`); cs �
 v české a anglické verzi tím nezná italské, německé… názvy (jako v artefaktu). Nová data s překlady musí jít přes `doSkriptu` (ne
 `doSkriptuVse`), jinak zůstanou v jádru všechny jazyky.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
-**Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; zatím jen větev a náhled, na web až po „pusť to“):** karta jazyka z atlasu
+**Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**
 (`zalozkaMluvci`: počet mluvčích, vitalita, úřední status, písmo) · **Stavba** · **Rodina** (`T.rodina`: cesta rodokmenem, příbuzní, tlačítko
 Rodokmen, nářečí). Dřívější záložky Zajímavost / Vitalita / Příbuzní zanikly (popisy karty výš v tomto souboru jsou v tom historické;
@@ -446,9 +446,6 @@ Rodokmen, nářečí). Dřívější záložky Zajímavost / Vitalita / Příbuz
 když karta tu záložku nemá (srbština bez tečky nemá Rodinu), štítek je `disabled` a vypadá jako obyčejný řádek. Řádek „Rodokmen jazykové
 rodiny“ pod štítky zmizel – `cestaRodokmenu(i)` teď vrací oddíl do záložky Rodina (`#k-cesta` zůstává v šabloně schovaný). U nářečí
 s anglickými jmény je poznámka `nareciJmena`. Návod (oddíl Karta, Putování) upraven v 7 jazycích; nové texty bez nezávislé kontroly.
-Glottologu se týká jen některých variet), souhrnné karty × jedna varieta (kečuánština, tamazight, fulbština, romština, čuangština, krijština,
-nahuatl), úřední status z CLDR (francouzština v Alžírsku, arabština v Izraeli), věta o „prvním rozdělení rodiny“ ve srovnání, sjednocení
-počtů 7 970 × 7 967 a 586 × 588, rozdělení 10 MB skriptu, historie Zpět/Vpřed, viditelný odkaz na katalog bez JavaScriptu.
 Vše respektuje `prefers-reduced-motion`. Testy v Playwrightu (`pw/zaklad.cjs` ve scratchpadu: dist přes `page.route` na falešné doméně,
 aby fungovaly absolutní cesty /malby, /starovek).
 
