@@ -6352,7 +6352,7 @@
    "nazev": "Nahuatl",
    "vyslovnost": "niltse",
    "rodina": "uto-aztécká",
-   "fakt": "Nahuatl byl jazykem Aztécké říše. Pocházejí z něj slova rajče (tomatl), avokádo (ahuacatl), kojot (coyotl) a chilli; původ slova čokoláda je sporný."
+   "fakt": "Nahuatl byl jazykem Aztécké říše. Pocházejí z něj slova avokádo (ahuacatl), kojot (coyotl) a chilli a přes španělštinu také anglické tomato (tomatl); české rajče vzniklo ze spojení rajské jablko. Původ slova čokoláda je sporný."
   },
   "en": {
    "nazev": "Nahuatl",
@@ -8933,43 +8933,43 @@
    "nazev": "Skotská gaelština",
    "vyslovnost": "haló",
    "rodina": "indoevropská – keltská",
-   "fakt": "Slovo whisky pochází z gaelského „uisge beatha“, voda života. Skotská gaelština je od roku 2005 uznaným úředním jazykem Skotska."
+   "fakt": "Slovo whisky pochází z gaelského „uisge beatha“, voda života. Zákon z roku 2005 posílil její ochranu; výslovný úřední status ve Skotsku má od 30. listopadu 2025."
   },
   "en": {
    "nazev": "Scottish Gaelic",
    "vyslovnost": "HAH-loh",
    "rodina": "Indo-European – Celtic",
-   "fakt": "The word “whisky” comes from Gaelic “uisge beatha”, water of life. Scottish Gaelic has been an officially recognised language of Scotland since 2005."
+   "fakt": "The word “whisky” comes from Gaelic “uisge beatha”, water of life. An Act of 2005 strengthened its protection; it has had explicit official status in Scotland since 30 November 2025."
   },
   "it": {
    "nazev": "Gaelico scozzese",
    "vyslovnost": "HA-lo",
    "rodina": "indoeuropea – celtica",
-   "fakt": "La parola “whisky” viene dal gaelico “uisge beatha”, acqua della vita. Il gaelico scozzese è una lingua ufficialmente riconosciuta in Scozia dal 2005."
+   "fakt": "La parola “whisky” viene dal gaelico “uisge beatha”, acqua della vita. Una legge del 2005 ne ha rafforzato la tutela; dal 30 novembre 2025 ha esplicitamente lo status di lingua ufficiale in Scozia."
   },
   "de": {
    "nazev": "Schottisch-Gälisch",
    "vyslovnost": "HA-lo",
    "rodina": "indogermanisch – keltisch",
-   "fakt": "Das Wort „Whisky“ kommt vom gälischen „uisge beatha“, Wasser des Lebens. Schottisch-Gälisch ist seit 2005 eine offiziell anerkannte Sprache Schottlands."
+   "fakt": "Das Wort „Whisky“ kommt vom gälischen „uisge beatha“, Wasser des Lebens. Ein Gesetz von 2005 stärkte seinen Schutz; seit dem 30. November 2025 hat es in Schottland ausdrücklich den Status einer Amtssprache."
   },
   "fr": {
    "nazev": "Gaélique écossais",
    "vyslovnost": "HA-lo",
    "rodina": "Indo-européenne – celtique",
-   "fakt": "Le mot « whisky » vient du gaélique « uisge beatha », eau de vie. Le gaélique écossais est une langue officiellement reconnue en Écosse depuis 2005."
+   "fakt": "Le mot « whisky » vient du gaélique « uisge beatha », eau de vie. Une loi de 2005 a renforcé sa protection ; il a expressément le statut de langue officielle en Écosse depuis le 30 novembre 2025."
   },
   "he": {
    "nazev": "גאלית סקוטית",
    "vyslovnost": "ˈהא-לו",
    "rodina": "הודו-אירופית – קלטית",
-   "fakt": "המילה “ויסקי” באה מהגאלית “uisge beatha”, מי חיים. הגאלית הסקוטית היא שפה מוכרת רשמית בסקוטלנד מאז 2005."
+   "fakt": "המילה “ויסקי” באה מהגאלית “uisge beatha”, מי חיים. חוק משנת 2005 חיזק את ההגנה עליה; מאז 30 בנובמבר 2025 יש לה במפורש מעמד של שפה רשמית בסקוטלנד."
   },
   "zh": {
    "nazev": "苏格兰盖尔语",
    "vyslovnost": "ˈha-lo",
    "rodina": "印欧语系 – 凯尔特语族",
-   "fakt": "“whisky”（威士忌）一词源自盖尔语“uisge beatha”，意为“生命之水”。自2005年起，苏格兰盖尔语成为苏格兰官方承认的语言。"
+   "fakt": "“whisky”（威士忌）一词源自盖尔语“uisge beatha”，意为“生命之水”。2005年的一项法律加强了对它的保护；自2025年11月30日起，它在苏格兰明确具有官方语言地位。"
   }
  },
  {
@@ -9288,43 +9288,43 @@
    "nazev": "Jakutština",
    "vyslovnost": "doróbo",
    "rodina": "turkická",
-   "fakt": "Jakutština je nejsevernější turkický jazyk a obsahuje mnoho výpůjček z mongolštiny. Mluví se jí v Jakutsku, kde leží Ojmjakon a Verchojansk, nejchladnější trvale obydlená místa světa."
+   "fakt": "Jakutština patří k nejseverněji rozšířeným turkickým jazykům a obsahuje mnoho výpůjček z mongolštiny. Mluví se jí v Jakutsku, kde leží Ojmjakon a Verchojansk, nejchladnější trvale obydlená místa světa."
   },
   "en": {
    "nazev": "Yakut (Sakha)",
    "vyslovnost": "doh-ROH-boh",
    "rodina": "Turkic",
-   "fakt": "Yakut (Sakha) is the northernmost Turkic language and has many Mongolic loanwords. It is spoken in Yakutia, home to Oymyakon and Verkhoyansk, the coldest permanently inhabited places on Earth."
+   "fakt": "Yakut (Sakha) is one of the northernmost Turkic languages and has many Mongolic loanwords. It is spoken in Yakutia, home to Oymyakon and Verkhoyansk, the coldest permanently inhabited places on Earth."
   },
   "it": {
    "nazev": "Sacha (jacuto)",
    "vyslovnost": "do-RO-bo",
    "rodina": "turca",
-   "fakt": "Il sacha (jacuto) è la lingua turca più settentrionale e ha molti prestiti mongolici. Si parla in Jacuzia, dove si trovano Ojmjakon e Verchojansk, i luoghi abitati in modo permanente più freddi della Terra."
+   "fakt": "Il sacha (jacuto) è una delle lingue turche più settentrionali e ha molti prestiti mongolici. Si parla in Jacuzia, dove si trovano Ojmjakon e Verchojansk, i luoghi abitati in modo permanente più freddi della Terra."
   },
   "de": {
    "nazev": "Jakutisch (Sacha)",
    "vyslovnost": "do-RO-bo",
    "rodina": "Turksprachen",
-   "fakt": "Jakutisch (Sacha) ist die nördlichste Turksprache und hat viele mongolische Lehnwörter. Es wird in Jakutien gesprochen, wo Oimjakon und Werchojansk liegen, die kältesten dauerhaft bewohnten Orte der Erde."
+   "fakt": "Jakutisch (Sacha) gehört zu den nördlichsten Turksprachen und hat viele mongolische Lehnwörter. Es wird in Jakutien gesprochen, wo Oimjakon und Werchojansk liegen, die kältesten dauerhaft bewohnten Orte der Erde."
   },
   "fr": {
    "nazev": "Iakoute (sakha)",
    "vyslovnost": "do-RO-bo",
    "rodina": "Turque",
-   "fakt": "Le iakoute (sakha), langue turque la plus septentrionale, compte de nombreux emprunts mongols. On le parle en Iakoutie, où se trouvent Oïmiakon et Verkhoïansk, les lieux habités en permanence les plus froids du globe."
+   "fakt": "Le iakoute (sakha), l’une des langues turques les plus septentrionales, compte de nombreux emprunts mongols. On le parle en Iakoutie, où se trouvent Oïmiakon et Verkhoïansk, les lieux habités en permanence les plus froids du globe."
   },
   "he": {
    "nazev": "יקוטית (סאחה)",
    "vyslovnost": "דו-ˈרו-בו",
    "rodina": "טורקית",
-   "fakt": "היקוטית (סאחה) היא השפה הטורקית הצפונית ביותר, ויש בה מילים שאולות רבות משפות מונגוליות. מדברים בה ביקוטיה, שבה נמצאים אוימיאקון וורחויאנסק, המקומות המיושבים דרך קבע הקרים ביותר על פני כדור הארץ."
+   "fakt": "היקוטית (סאחה) היא מן השפות הטורקיות הצפוניות ביותר, ויש בה מילים שאולות רבות משפות מונגוליות. מדברים בה ביקוטיה, שבה נמצאים אוימיאקון וורחויאנסק, המקומות המיושבים דרך קבע הקרים ביותר על פני כדור הארץ."
   },
   "zh": {
    "nazev": "雅库特语（萨哈语）",
    "vyslovnost": "do-ˈro-bo",
    "rodina": "突厥语系",
-   "fakt": "雅库特语（萨哈语）是分布最靠北的突厥语言，有大量蒙古语族借词。它通行于雅库特，那里的奥伊米亚康和维尔霍扬斯克是地球上最寒冷的常住居民点。"
+   "fakt": "雅库特语（萨哈语）是分布最靠北的突厥语言之一，有大量蒙古语族借词。它通行于雅库特，那里的奥伊米亚康和维尔霍扬斯克是地球上最寒冷的常住居民点。"
   }
  },
  {
@@ -9412,7 +9412,7 @@
    "nazev": "Abcházština",
    "vyslovnost": "bziara",
    "rodina": "abchazsko-adygská",
-   "fakt": "Abcházština má jen dvě samohláskové fonémy, ale kolem šedesáti souhlásek. Patří tak k jazykům s nejvyšším poměrem souhlásek k samohláskám."
+   "fakt": "Abcházština má jen dva samohláskové fonémy, ale kolem šedesáti souhlásek. Patří tak k jazykům s nejvyšším poměrem souhlásek k samohláskám."
   },
   "en": {
    "nazev": "Abkhaz",

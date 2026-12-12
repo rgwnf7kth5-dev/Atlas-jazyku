@@ -527,11 +527,11 @@ function ukazZemi(f){                          /* stejné jako klepnutí na zemi
   const uhel = Math.max(sirkaZ * Math.cos(d3.geoCentroid(f)[1] * R), vyskaZ) * R / 2;
   letKe(d3.geoCentroid(f), Math.max(1, Math.min(4.5, 1.5 / (uhel + 0.22))));
 }
-function ukazSkupinu(u, body){
+function ukazSkupinu(u, body, eu){
   if (!globusOk) return;
   if (vybrany || srovnani) { vybrany = null; srovnani = null; zrusCekani(); karta.hidden = true; delete karta.dataset.jazyk; oznacTlacitka(null); }
   zeme = null; okno.hidden = true;
-  dotazSkupina = {u: u, body: body.filter(function(i){ return !skryty[i] && !BEZ_POLOHY[i]; })};
+  dotazSkupina = {u: u, eu: !!eu, body: body.filter(function(i){ return !skryty[i] && !BEZ_POLOHY[i]; })};
   obnovPriznaky(); spoctiPosun(); ozivit();
   $("tl-cely").hidden = false;
   letNadBody(dotazSkupina.body);
@@ -555,7 +555,7 @@ function provedDotaz(d){
   if (!d) return;
   if (d.typ === "ai") { d.karta.zeptej(); return; }
   if (d.typ === "zeme") ukazZemi(d.f);
-  else if (d.typ === "eu") { if (d.staty) ukazSkupinu(-1, d.body); else spustEU(); }
+  else if (d.typ === "eu") { if (d.staty) ukazSkupinu(-1, d.body, true); else spustEU(); }
   else if (d.typ === "skupina") ukazSkupinu(d.u, d.body);
   else if (d.typ === "jazyk") vyber(d.j.id);
   else if (d.typ === "srovnani") { vyber(d.a.id); cekaNaDruhy = jazykZVyberu(); dokonciSrovnani(jazykAtlasu(d.b.id)); }
@@ -686,7 +686,7 @@ function naradiAI(nazev, vstup){
         jazyky_atlasu_s_kartou: atlas, uredni_jazyky_eu: EU_JAZYKY.length,
         zdroj: "Glottolog (countries of each language); a language counts once even if spoken in several member states",
         na_globu: "rozsvícené všechny jazyky členských států (" + body.length + ") / all " + body.length + " languages of the member states lit"},
-        akce: {typ: "skupina", u: -1, body: body}};
+        akce: {typ: "skupina", u: -1, body: body, eu: true}};
     }
     return {data: {pocet_uradnich_jazyku: EU_JAZYKY.length, pocet_clenskych_statu: EU_STATY.length,
       uredni_jazyky: EU_JAZYKY.map(function(x){ return PODLE_ID[x].n; }).sort(function(a, b){ return a.localeCompare(b, T.locale); }),
@@ -794,7 +794,7 @@ function najdiSkupinuAI(nazev){
 function provedAkciAI(a){
   if (!a) return;
   if (a.typ === "zeme") ukazZemi(a.f);
-  else if (a.typ === "skupina") ukazSkupinu(a.u, a.body);
+  else if (a.typ === "skupina") ukazSkupinu(a.u, a.body, a.eu);
   else if (a.typ === "staty") ukazStaty(a.f);
   else if (a.typ === "eu") spustEU();
   else if (a.typ === "jazyk") vyber(a.j.id);
@@ -862,7 +862,7 @@ function kartaAI(otazka){
       konec();
       el.textContent = "";
       el.appendChild(prvek("span", "do-stitek", "✦ " + U.aiStitek));
-      v.text.split(/\n+/).forEach(function(odst){ el.appendChild(prvek("p", "do-ai-text", odst)); });
+      vykresliOdpovedAI(el, v.text);
       if (v.zdroje.length) {                     // zdroje z hledání na webu (5. 10. 2026)
         const z = prvek("div", "do-ai-web"); z.appendChild(prvek("b", null, U.aiZdrojeWeb));
         const ul = prvek("ul");
@@ -907,6 +907,22 @@ async function spustAITest(){
       } catch (e) { td.textContent = "chyba: " + e.message; }
     }
   }
+}
+/* odpověď AI: jen bezpečné minimum Markdownu – odrážky (- nebo *) jako seznam a **tučně**; nic se nevkládá jako HTML */
+function vykresliOdpovedAI(el, text){
+  const tucne = function(kam, t){
+    t.split(/(\*\*[^*\n]+\*\*)/).forEach(function(c){
+      if (/^\*\*[^*\n]+\*\*$/.test(c)) kam.appendChild(prvek("b", null, c.slice(2, -2))); else if (c) kam.appendChild(document.createTextNode(c.replace(/\*\*/g, "")));
+    });
+  };
+  let ul = null;
+  text.split(/\n+/).forEach(function(r){
+    const m = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/.exec(r);
+    if (m) { if (!ul) { ul = prvek("ul", "do-ai-seznam"); el.appendChild(ul); } const li = prvek("li"); tucne(li, m[1]); ul.appendChild(li); return; }
+    ul = null;
+    const t = r.replace(/^\s*#+\s*/, ""); if (!t.trim()) return;
+    const p = prvek("p", "do-ai-text"); tucne(p, t); el.appendChild(p);
+  });
 }
 function postavPolici(filtr){
   /* s AI se pravidly řeší jen dotaz, kterému rozumí celému (celyDotaz); jinak jde AI – pravidla z vět vytrhávala nesmysly
@@ -1741,7 +1757,7 @@ function kresliBody2D(){
 const desktop = window.matchMedia("(min-width: 921px)");
 /* tablet a menší notebook (uživatel 29. 9. 2026): otevřená karta nahradí seznam vpravo, glóbus dostane celou levou část */
 const tabletKarta = window.matchMedia("(min-width: 921px) and (max-width: 1400px)");
-function kartaVpravo(){ return tabletKarta.matches && !$("karta").hidden; }
+function kartaVpravo(){ return tabletKarta.matches && !$("karta").hidden && !cekaNaDruhy; }   // při výběru druhého jazyka ke srovnání musí být seznam vidět
 function spoctiPosun(){
   const karta = $("karta");
   if (desktop.matches && karta.hidden && (cesta || putovani)) {   /* panel cesty slova / putování vpravo: glóbus do volné plochy vlevo */
@@ -2795,20 +2811,31 @@ $("domu").addEventListener("click", function(e){
 $("k-zavrit").addEventListener("click", odznac);
 (function(){
   const k = $("karta"), m = $("obsah");
-  const uprav = function(){ m.classList.toggle("karta-vpravo", kartaVpravo()); };
+  const uprav = function(){ m.classList.toggle("karta-vpravo", kartaVpravo()); if (globusOk) { spoctiPosun(); ozivit(); } };
+  window.upravKartuVpravo = uprav;
   new MutationObserver(uprav).observe(k, {attributes: true, attributeFilter: ["hidden"]});
   tabletKarta.addEventListener("change", uprav); uprav();
 })();
+/* náhodný jazyk: nejdřív konečná množina kandidátů po všech filtrech, teprve z ní se losuje (audit 12. 12. 2026: při kombinaci
+   filtrů bez výsledku – jen znakové + jen probouzené – se losovalo donekonečna). Nic nezbylo → stavový ostrůvek nabízí zrušení filtrů. */
 $("tl-nahoda").addEventListener("click", function(){
   if ($("hledej").value) { $("hledej").value = ""; postavPolici(""); }
+  const los = function(a){ return a[Math.floor(Math.random() * a.length)]; };
   if (rezimZnak === "jen") {                  // v atlasu je jen jeden znakový jazyk, beru z celého rejstříku
-    let i;
-    do { i = REJSTRIK.zn[Math.floor(Math.random() * REJSTRIK.zn.length)]; } while (skryty[i] || (vybrany && vybrany.i === i && REJSTRIK.zn.length > 1));
-    vyberBod(i); return;
+    let k = REJSTRIK.zn.filter(function(i){ return !skryty[i]; });
+    if (!k.length) { zadnyNahodny(); return; }
+    const jine = k.filter(function(i){ return !(vybrany && vybrany.i === i); });
+    vyberBod(los(jine.length ? jine : k)); return;
   }
-  const moznosti = JAZYKY.filter(function(j){ return !atlasSkryty(j) && !(vybrany && vybrany.id === j.id); });
-  vyber(moznosti[Math.floor(Math.random() * moznosti.length)].id);
+  const k = JAZYKY.filter(function(j){ return !atlasSkryty(j); });
+  if (!k.length) { zadnyNahodny(); return; }
+  const jine = k.filter(function(j){ return !(vybrany && vybrany.id === j.id); });
+  vyber(los(jine.length ? jine : k).id);
 });
+function zadnyNahodny(){
+  const b = $("tl-nahoda"); b.classList.remove("nic"); void b.offsetWidth; b.classList.add("nic");
+  const p = $("pocet"); if (p) p.textContent = T.ovlNahodaNic;
+}
 
 /* ---------- filtry teček: znakové jazyky a vitalita ---------- */
 const tlZnak = Array.prototype.slice.call(document.querySelectorAll(".segment [data-znak]"));
@@ -3396,14 +3423,25 @@ function zalozky(skupiny){                  /* [{nazev, uzly: [prvky]}]; prázdn
     const lista = prvek("div", "zalozky"); lista.setAttribute("role", "tablist");
     skupiny.forEach(function(g, k){
       const b = prvek("button", null, g.nazev);
-      b.type = "button"; b.setAttribute("role", "tab");
+      b.type = "button"; b.setAttribute("role", "tab"); b.id = "k-zal-" + k; b.setAttribute("aria-controls", "k-panel-" + k);
       b.addEventListener("click", function(){ zalozkaVybrana = k; ukaz(k); });
       tlacitka.push(b); lista.appendChild(b);
     });
+    /* šipky přecházejí mezi záložkami a rovnou je otevírají, Home a End skočí na první a poslední (audit 12. 12. 2026: bez myši
+       se k dalším záložkám nedalo dostat – měly tabindex -1 a šipky nic nedělaly) */
+    lista.addEventListener("keydown", function(e){
+      const n = tlacitka.indexOf(e.target); if (n < 0 || e.altKey || e.ctrlKey || e.metaKey) return;
+      const rtl = getComputedStyle(lista).direction === "rtl", dal = rtl ? "ArrowLeft" : "ArrowRight", zpet = rtl ? "ArrowRight" : "ArrowLeft";
+      const k = e.key === dal ? (n + 1) % tlacitka.length : e.key === zpet ? (n - 1 + tlacitka.length) % tlacitka.length
+        : e.key === "Home" ? 0 : e.key === "End" ? tlacitka.length - 1 : -1;
+      if (k < 0) return;
+      e.preventDefault(); zalozkaVybrana = k; ukaz(k); tlacitka[k].focus();
+    });
     kartaTelo.appendChild(lista);
   }
-  skupiny.forEach(function(g){
+  skupiny.forEach(function(g, k){
     const panel = prvek("div", "podrobnosti"); panel.setAttribute("role", "tabpanel");
+    if (skupiny.length > 1) { panel.id = "k-panel-" + k; panel.setAttribute("aria-labelledby", "k-zal-" + k); }
     g.uzly.forEach(function(u){ if (u) panel.appendChild(u); });
     panely.push(panel); kartaTelo.appendChild(panel);
   });
@@ -4266,8 +4304,14 @@ function prepniJazyk(lang){
   if (window.postavCipy) window.postavCipy();
   obnovRychlost();
   zobrazenyZoom = ""; if (globusOk) { uplatniZoom(); hudTxt = ""; }
-  if (!ARTEFAKT && location.protocol !== "file:" && !naDomene && history.replaceState) {   // doménu adresa změnit nemůže
-    try { history.replaceState(null, "", korenVerze(lang) + location.hash); } catch (e) {}
+  if (!ARTEFAKT && location.protocol !== "file:" && history.replaceState) {
+    /* i na vlastních doménách musí adresa nést jazyk, jinak ho obnovení stránky a sdílený odkaz ztratí (audit 12. 12. 2026).
+       Uvnitř téže domény (EN ↔ IT ↔ DE…) se adresa jen přepíše; čeština je na jiné doméně, tam je nutné přejít. */
+    const cil = korenVerze(lang);
+    try {
+      if (!naDomene || new URL(cil, location.href).origin === location.origin) history.replaceState(null, "", cil + location.hash);
+      else { location.href = cil + location.hash; return; }
+    } catch (e) {}
   }
 }
 odkazJinam.addEventListener("click", function(e){
@@ -5745,8 +5789,9 @@ function zacniSrovnani(){
   $("sv-text").textContent = t("porovnatVyzva", {a: jmenoL(a)});
   $("srovnani-vyzva").hidden = false;
   uklidKartu();
+  if (window.upravKartuVpravo) window.upravKartuVpravo();
 }
-function zrusCekani(){ cekaNaDruhy = null; $("srovnani-vyzva").hidden = true; }
+function zrusCekani(){ const cekalo = !!cekaNaDruhy; cekaNaDruhy = null; $("srovnani-vyzva").hidden = true; if (cekalo && window.upravKartuVpravo) window.upravKartuVpravo(); }
 $("sv-zrusit").addEventListener("click", zrusCekani);
 $("k-porovnat").addEventListener("click", zacniSrovnani);
 function dokonciSrovnani(b){
@@ -6106,8 +6151,8 @@ const IK = function(id){ return '<svg aria-hidden="true"><use href="#i-' + id + 
     }
     if (dotazSkupina && !vybrany && !srovnani) {
       const d = dotazSkupina, n = d.staty ? d.staty.length : d.body.length;
-      const nazev = d.staty ? t("ovlStaty", {n: cislo(n)}) : d.u >= 0 ? nazevSkupiny(d.u) : T.dotaz.euStaty;
-      r.push({k: "s" + d.u + ":" + n, ikona: "lupa", text: t("ovlZvyrazneno", {r: nazev}),
+      const nazev = d.staty ? t("ovlStaty", {n: cislo(n)}) : d.u >= 0 ? nazevSkupiny(d.u) : d.eu ? T.dotaz.euStaty : T.ovlVyber;   // obecný výběr (odpověď AI) není „jazyky EU“
+      r.push({k: "s" + d.u + (d.eu ? "e" : "") + ":" + n, ikona: "lupa", text: t("ovlZvyrazneno", {r: nazev}),
         maly: d.staty ? "" : cislo(n) + " " + tvar(n, T.jazyk),
         tl: [{text: T.ovlZrusit, krizek: true, akce: function(){ odznac(); }}]});
     }

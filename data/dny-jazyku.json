@@ -542,6 +542,16 @@
   "he": "היום חל היום הלאומי של ספרד.",
   "zh": "今天是西班牙国庆日。"
  },
+ "10-27": {
+  "id": "uk",
+  "cs": "Dnes je Den ukrajinského písemnictví a jazyka.",
+  "en": "Today is the Day of Ukrainian Writing and Language.",
+  "it": "Oggi è la Giornata della scrittura e della lingua ucraine.",
+  "de": "Heute ist der Tag der ukrainischen Schrift und Sprache.",
+  "fr": "C’est aujourd’hui la Journée de l’écriture et de la langue ukrainiennes.",
+  "he": "היום יום הכתב והשפה האוקראיניים.",
+  "zh": "今天是乌克兰文字与语言日。"
+ },
  "10-28": {
   "id": "cs",
   "cs": "28. října 1918 vzniklo Československo. Je to státní svátek.",
@@ -591,16 +601,6 @@
   "fr": "C’est aujourd’hui la Journée suédoise, célébrée surtout par les suédophones de Finlande.",
   "he": "היום יום השוודית, שחוגגים אותו בעיקר דוברי השוודית בפינלנד.",
   "zh": "今天是瑞典日，主要由芬兰说瑞典语的人庆祝。"
- },
- "11-09": {
-  "id": "uk",
-  "cs": "Dnes je Den ukrajinského písemnictví a jazyka.",
-  "en": "Today is the Day of Ukrainian Writing and Language.",
-  "it": "Oggi è la Giornata della scrittura e della lingua ucraine.",
-  "de": "Heute ist der Tag der ukrainischen Schrift und Sprache.",
-  "fr": "C’est aujourd’hui la Journée de l’écriture et de la langue ukrainiennes.",
-  "he": "היום יום הכתב והשפה האוקראיניים.",
-  "zh": "今天是乌克兰文字与语言日。"
  },
  "11-13": {
   "id": "hu",

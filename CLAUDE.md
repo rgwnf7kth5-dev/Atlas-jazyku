@@ -408,6 +408,20 @@ se zkusí bez pevného hlasu, pak výslovnost záložním hlasem, teprve pak chy
 nevedou přes text záložek (jen jedna nad dírkou), hláška o hlasu je světlá, „…“ v cestě rodokmenu není tlačítko, u Příbuzných je
 věta, proč zrovna tyto jazyky (`pribuzniProc`, 7 jazyků – he a zh bez nezávislé kontroly). Návrhy přestavby karty (zdvojené údaje,
 záložka Zajímavost jako sběrný koš, anglická jména nářečí) čekají na rozhodnutí uživatele.
+**Audit webu 12. 12. 2026** (uživatel poslal externí audit; „první opravná verze“ hotová): (F1) Náhodný jazyk losuje až z konečné
+množiny kandidátů po filtrech, při prázdné množině hláška `ovlNahodaNic` (dřív nekonečná smyčka u „jen znakové + jen probouzené“);
+(F2) při čekání na druhý jazyk ke srovnání `kartaVpravo()` vrací false, takže na tabletu (921–1400 px) je seznam vidět a `/` kartu
+nezavře (dřív `odznac` zrušil i čekání); (F3) záložky karty: šipky, Home, End, `aria-controls` / `aria-labelledby`; (F4) přepnutí jazyka
+na vlastních doménách: uvnitř thelanguageatlas.com se adresa přepíše na místě, mezi doménami (čeština ↔ ostatní) se **přejde na druhou
+doménu** se zachovaným `#odkazem` – jinak obnovení a sdílený odkaz jazyk ztratily (mění dřívější „na doméně adresa zůstává“; z prostředí
+neověřitelné, zkusit na webu); (F5) `dotazSkupina.eu` – popisek „jazyky členských států EU“ jen u výběru EU, jinak `ovlVyber`;
+(F6) `vykresliOdpovedAI`: odrážky a **tučně** bez vkládání HTML. Texty: nahuatl (české rajče je z „rajské jablko“), Den ukrajinského
+písemnictví a jazyka 27. 10. (od 2023, dřív 9. 11.), skotská gaelština (zákon 2005 × úřední status od 30. 11. 2025), jakutština „patří
+k nejseverněji rozšířeným“ (nejsevernější je dolganština), abcházština „dva fonémy“, návod – putování čínštiny. Nové texty v he a zh bez
+nezávislé kontroly. **Zbývá z auditu (datová verze, čeká na rozhodnutí):** kontext vitality u slovenštiny, ukrajinštiny, lotyštiny (komentář
+Glottologu se týká jen některých variet), souhrnné karty × jedna varieta (kečuánština, tamazight, fulbština, romština, čuangština, krijština,
+nahuatl), úřední status z CLDR (francouzština v Alžírsku, arabština v Izraeli), věta o „prvním rozdělení rodiny“ ve srovnání, sjednocení
+počtů 7 970 × 7 967 a 586 × 588, rozdělení 10 MB skriptu, historie Zpět/Vpřed, viditelný odkaz na katalog bez JavaScriptu.
 Vše respektuje `prefers-reduced-motion`. Testy v Playwrightu (`pw/zaklad.cjs` ve scratchpadu: dist přes `page.route` na falešné doméně,
 aby fungovaly absolutní cesty /malby, /starovek).
 

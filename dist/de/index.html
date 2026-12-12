@@ -1756,6 +1756,13 @@ html[lang="en"] .do-ceka-otazka{quotes:"“" "”"} html[lang="it"] .do-ceka-ota
 .jd-misto > *{margin-top:0}
 @media (max-width:920px){ .police-rol{overflow:visible} .police-rol > .hledani{position:static} }
 
+/* audit 12. 12. 2026: seznam v odpovědi AI a zatřesení tlačítka Náhodný jazyk, když filtrům nic nevyhovuje */
+.do-ai-seznam{margin:4px 0 6px; padding-inline-start:20px; font-size:.9rem; line-height:1.5}
+.do-ai-seznam li{margin:2px 0}
+#tl-nahoda.nic{animation:nahoda-nic .35s}
+@keyframes nahoda-nic{25%{transform:translateX(-4px)} 75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){ #tl-nahoda.nic{animation:none} }
+
 /* ---------- jazyky starověku: stránka o civilizaci jako list ilustrované encyklopedie (okno nad glóbem i web) ----------
    Papír a inkoust jako u akvarelů na kartách; v tmavém vzhledu sépiová noc. Barvy jen tady, přes --civ-*. */
 .civ{
@@ -2304,6 +2311,6 @@ html[lang="en"] .do-ceka-otazka{quotes:"“" "”"} html[lang="it"] .do-ceka-ota
  <dialog class="civ-okno" id="civ-okno" aria-labelledby="civ-nadpis"></dialog>
 </div>
 
-<script src="../js/atlas.a2121a2e49.js"></script>
+<script src="../js/atlas.8b3af4d8e4.js"></script>
 </body>
 </html>
