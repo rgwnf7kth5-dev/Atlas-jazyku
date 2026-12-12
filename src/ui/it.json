@@ -323,6 +323,8 @@
  "zavritPanel": "Chiudi",
  "kartaVic": "Mostra di più",
  "zalozkaPrehled": "Panoramica",
+ "zalozkaMluvci": "Uso",
+ "nareciJmena": "I nomi dei dialetti sono riportati come li elenca Glottolog, per lo più in inglese.",
  "zalozkaStavba": "Struttura",
  "jazykDne": "Lingua del giorno",
  "radit": "Ordina",
@@ -574,8 +576,8 @@
    {
     "h": "La scheda della lingua",
     "p": [
-     "164 lingue scelte hanno una scheda dettagliata: un’illustrazione della regione, un saluto con pronuncia approssimativa e il pulsante Ascolta la pronuncia (usa la sintesi vocale del dispositivo). Sotto si trovano il numero di parlanti, la famiglia linguistica e la vitalità, e le schede Curiosità (nota, diffusione, status ufficiale, scrittura, dialetti), Vitalità, Struttura e Parenti.",
-     "Tutte le altre lingue hanno le schede Panoramica (vitalità, diffusione, status ufficiale, scrittura, dialetti, numero di parlanti, testo di esempio), Struttura (tipologia del WALS, inventario fonologico di PHOIBLE, documentazione) e Parenti.",
+     "164 lingue scelte hanno una scheda dettagliata: un’illustrazione della regione, un saluto con pronuncia approssimativa e il pulsante Ascolta la pronuncia (usa la sintesi vocale del dispositivo). Sotto si trovano il numero di parlanti, la famiglia linguistica e la vitalità, e quattro schede: Panoramica (nota e diffusione), Uso (numero di parlanti, vitalità, status ufficiale, scrittura), Struttura (tipologia del WALS) e Famiglia (percorso nell’albero genealogico, lingue imparentate, dialetti). Un clic sulla riga con il numero di parlanti, la famiglia o la vitalità apre la scheda corrispondente.",
+     "Tutte le altre lingue hanno le stesse schede: Panoramica (diffusione, testo di esempio), Uso (numero di parlanti, vitalità, status ufficiale, scrittura), Struttura (tipologia del WALS, inventario fonologico di PHOIBLE, documentazione) e Famiglia (classificazione, parenti più stretti, dialetti). Una scheda priva di dati non viene mostrata.",
      "Lo status ufficiale elenca i paesi in cui la lingua è ufficiale – a livello nazionale, de facto (senza uno status giuridico esplicito) o regionale (solo in una parte del paese). La scrittura indica le scritture in cui la lingua si scrive di solito, la più diffusa per prima. Entrambi provengono da Unicode CLDR e sono disponibili per circa 800 lingue.",
      "La scheda Struttura indica il valore esatto per ogni caratteristica del WALS; un clic sul nome di una caratteristica apre la relativa mappa tipologica.",
      "Gli archi sul globo vanno dalla lingua selezionata alle sue parenti più vicine. La riga dell’albero della famiglia linguistica mostra la sua classificazione nell’albero di Glottolog.",
@@ -646,7 +648,7 @@
     "h": "Viaggi delle lingue",
     "p": [
      "I viaggi mostrano sul globo come una lingua si è sviluppata dalla sua protolingua fino a oggi: correnti colorate si diffondono sulla mappa tappa dopo tappa, le aree si riempiono e le tappe precedenti restano visibili in modo tenue come strati della storia. Le interpretazioni controverse sono tratteggiate. Ci sono i viaggi dell’italiano, dell’aramaico, del ceco, del cinese, del curdo, dell’ebraico, del francese, dell’inglese, del maltese, del maori (con una deviazione verso il Madagascar), del navajo, del romanì, dello spagnolo, del tedesco, del turco, dell’ungherese e dello yiddish. Il viaggio dell’alfabeto segue una scrittura invece di una lingua: come il disegno egizio di una testa di bue è diventato la lettera A attraverso fenici, greci e romani; ogni tappa mostra sulla mappa la lettera della sua epoca. Si apre anche dalla legenda della mappa Scrittura e dalla scheda di una scrittura.",
-     "Un viaggio si apre dal gruppo Viaggi delle lingue nelle Storie delle lingue, dal pulsante nella scheda della lingua che porta il nome del viaggio, per esempio Il viaggio dell’italiano (scheda Curiosità), o da un link come thelanguageatlas.com/it/#viaggio-italiano.",
+     "Un viaggio si apre dal gruppo Viaggi delle lingue nelle Storie delle lingue, dal pulsante nella scheda della lingua che porta il nome del viaggio, per esempio Il viaggio dell’italiano (scheda Panoramica), o da un link come thelanguageatlas.com/it/#viaggio-italiano.",
      "Il pannello a destra (sotto il globo sul telefono) ha un pulsante di riproduzione e pausa, un cursore della cronologia e l’elenco delle tappe con date e testo; un tocco su una tappa la mostra per intero e mette in pausa. Le fonti sono elencate sotto le tappe. Un viaggio si chiude con la croce, il tasto Esc, il pulsante Tutto il mondo o selezionando un’altra lingua.",
      "Le tappe sono ridotte a data e titolo; la tappa attiva si apre con il testo completo e il pannello vi scorre."
     ]

@@ -436,7 +436,16 @@ ověřuje a jinak spadne. `DALSI_JAZYKY` v prohlížeči je proto jen jazyk str�
 je běžný přechod na jeho adresu** (odkaz v přepínači se `#odkazem`); cs ↔ en a zpět do jazyka stránky se přepíná na místě. Hledání
 v české a anglické verzi tím nezná italské, německé… názvy (jako v artefaktu). Nová data s překlady musí jít přes `doSkriptu` (ne
 `doSkriptuVse`), jinak zůstanou v jádru všechny jazyky.
-**Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy), přestavba karty (zdvojené údaje) – čeká na rozhodnutí.
+**Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
+**Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; zatím jen větev a náhled, na web až po „pusť to“):** karta jazyka z atlasu
+i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**
+(`zalozkaMluvci`: počet mluvčích, vitalita, úřední status, písmo) · **Stavba** · **Rodina** (`T.rodina`: cesta rodokmenem, příbuzní, tlačítko
+Rodokmen, nářečí). Dřívější záložky Zajímavost / Vitalita / Příbuzní zanikly (popisy karty výš v tomto souboru jsou v tom historické;
+`zalozkaZajimavost` dál používá karta vymyšleného jazyka a statické stránky). Název „Mluvčí a status“ se do záložky nevešel, proto „Užívání“
+(hodí se i pro znakové jazyky). **Štítky nahoře jsou tlačítka** (`stitek(…, cil)`): otevřou záložku s podrobnostmi (`zalozkaPodleNazvu`);
+když karta tu záložku nemá (srbština bez tečky nemá Rodinu), štítek je `disabled` a vypadá jako obyčejný řádek. Řádek „Rodokmen jazykové
+rodiny“ pod štítky zmizel – `cestaRodokmenu(i)` teď vrací oddíl do záložky Rodina (`#k-cesta` zůstává v šabloně schovaný). U nářečí
+s anglickými jmény je poznámka `nareciJmena`. Návod (oddíl Karta, Putování) upraven v 7 jazycích; nové texty bez nezávislé kontroly.
 Glottologu se týká jen některých variet), souhrnné karty × jedna varieta (kečuánština, tamazight, fulbština, romština, čuangština, krijština,
 nahuatl), úřední status z CLDR (francouzština v Alžírsku, arabština v Izraeli), věta o „prvním rozdělení rodiny“ ve srovnání, sjednocení
 počtů 7 970 × 7 967 a 586 × 588, rozdělení 10 MB skriptu, historie Zpět/Vpřed, viditelný odkaz na katalog bez JavaScriptu.

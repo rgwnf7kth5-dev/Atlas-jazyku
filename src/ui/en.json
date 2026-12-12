@@ -288,6 +288,8 @@
  "zavritPanel": "Close",
  "kartaVic": "Show more",
  "zalozkaPrehled": "Overview",
+ "zalozkaMluvci": "Use",
+ "nareciJmena": "Dialect names are given as Glottolog lists them.",
  "zalozkaStavba": "Structure",
  "jazykDne": "Language of the day",
  "radit": "Sort",
@@ -533,8 +535,8 @@
    {
     "h": "The language card",
     "p": [
-     "164 selected languages have a detailed card: an illustration of the region, a greeting with approximate pronunciation and a Play pronunciation button (it uses the device's speech synthesis). Below are the number of speakers, the language family and vitality, and the tabs Note (note, distribution, official status, script, dialects), Vitality, Structure and Relatives.",
-     "All other languages have the tabs Overview (vitality, distribution, official status, script, dialects, speaker numbers, sample text), Structure (WALS typology, PHOIBLE sound inventory, documentation) and Relatives.",
+     "164 selected languages have a detailed card: an illustration of the region, a greeting with approximate pronunciation and a Play pronunciation button (it uses the device's speech synthesis). Below are the number of speakers, the language family and vitality, and four tabs: Overview (a note and distribution), Use (speaker numbers, vitality, official status, script), Structure (WALS typology) and Family (path through the family tree, related languages, dialects). Clicking the row with speaker numbers, family or vitality opens the corresponding tab.",
+     "All other languages have the same tabs: Overview (distribution, sample text), Use (speaker numbers, vitality, official status, script), Structure (WALS typology, PHOIBLE sound inventory, documentation) and Family (classification, closest relatives, dialects). A tab with no data is not shown.",
      "Official status lists the countries where the language is official – nationally, de facto (without explicit legal status) or regionally (in part of the country only). Script lists the scripts the language is usually written in, the most common first. Both come from Unicode CLDR and are available for about 800 languages.",
      "The Structure tab gives the exact value for each WALS feature; click a feature name to open its typology map.",
      "Arcs on the globe lead from the selected language to its closest relatives. The language family tree line shows its classification in the Glottolog tree.",
@@ -605,7 +607,7 @@
     "h": "Journeys of languages",
     "p": [
      "Journeys show on the globe how one language developed from its proto-language to the present: coloured streams spread across the map stage by stage, areas fill in, and earlier stages stay faintly visible as layers of history. Disputed interpretations are drawn dashed. There are journeys of English, Aramaic, Chinese, Czech, French, German, Hebrew, Hungarian, Italian, Kurdish, Maltese, Māori (with a detour to Madagascar), Navajo, Romani, Spanish, Turkish and Yiddish. The journey of the alphabet follows a script instead of a language: how an Egyptian picture of an ox head became the letter A via the Phoenicians, Greeks and Romans; each stage shows the letter of its time on the map. It also opens from the legend of the Script map and from a script card.",
-     "A journey opens from the Journeys of languages group in Language stories, with the button on a language card named after the journey, such as The journey of English (Interesting fact tab), or with a link such as thelanguageatlas.com/#journey-english.",
+     "A journey opens from the Journeys of languages group in Language stories, with the button on a language card named after the journey, such as The journey of English (Overview tab), or with a link such as thelanguageatlas.com/#journey-english.",
      "The panel on the right (below the globe on a phone) has a play and pause button, a timeline slider and a list of stages with their dates and text; tapping a stage shows it in full and pauses playback. Sources are listed below the stages. A journey is closed with the cross, the Escape key, the Whole world button or by selecting another language.",
      "Stages are collapsed to their dates and titles; the active stage unfolds with its full text and the panel scrolls to it."
     ]

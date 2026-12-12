@@ -323,6 +323,8 @@
  "zavritPanel": "Schließen",
  "kartaVic": "Mehr anzeigen",
  "zalozkaPrehled": "Überblick",
+ "zalozkaMluvci": "Gebrauch",
+ "nareciJmena": "Die Dialektnamen stehen so, wie Glottolog sie führt, also meist auf Englisch.",
  "zalozkaStavba": "Struktur",
  "jazykDne": "Sprache des Tages",
  "radit": "Sortieren",
@@ -573,8 +575,8 @@
    {
     "h": "Der Steckbrief der Sprache",
     "p": [
-     "164 ausgewählte Sprachen haben einen ausführlichen Steckbrief: eine Illustration der Region, einen Gruß mit ungefährer Aussprache und eine Schaltfläche Aussprache abspielen (sie nutzt die Sprachsynthese des Geräts). Darunter folgen Sprecherzahl, Sprachfamilie und Vitalität sowie die Reiter Wissenswertes (Anmerkung, Verbreitung, Amtssprachenstatus, Schrift, Dialekte), Vitalität, Struktur und Verwandte.",
-     "Alle übrigen Sprachen haben die Reiter Überblick (Vitalität, Verbreitung, Amtssprachenstatus, Schrift, Dialekte, Sprecherzahlen, Textprobe), Struktur (WALS-Typologie, PHOIBLE-Lautinventar, Dokumentation) und Verwandte.",
+     "164 ausgewählte Sprachen haben einen ausführlichen Steckbrief: eine Illustration der Region, einen Gruß mit ungefährer Aussprache und eine Schaltfläche Aussprache abspielen (sie nutzt die Sprachsynthese des Geräts). Darunter folgen Sprecherzahl, Sprachfamilie und Vitalität sowie vier Reiter: Überblick (Anmerkung und Verbreitung), Gebrauch (Sprecherzahl, Vitalität, Amtssprachenstatus, Schrift), Struktur (WALS-Typologie) und Familie (Weg durch den Stammbaum, verwandte Sprachen, Dialekte). Ein Klick auf die Zeile mit Sprecherzahl, Familie oder Vitalität öffnet den entsprechenden Reiter.",
+     "Alle übrigen Sprachen haben dieselben Reiter: Überblick (Verbreitung, Textprobe), Gebrauch (Sprecherzahlen, Vitalität, Amtssprachenstatus, Schrift), Struktur (WALS-Typologie, PHOIBLE-Lautinventar, Dokumentation) und Familie (Klassifikation, nächste Verwandte, Dialekte). Ein Reiter ohne Daten wird nicht angezeigt.",
      "Der Amtssprachenstatus nennt die Länder, in denen die Sprache Amtssprache ist – landesweit, de facto (ohne ausdrücklichen rechtlichen Status) oder regional (nur in einem Teil des Landes). Die Schrift nennt die Schriften, in denen die Sprache gewöhnlich geschrieben wird, die gebräuchlichste zuerst. Beides stammt aus Unicode CLDR und ist für etwa 800 Sprachen verfügbar.",
      "Der Reiter Struktur gibt für jedes WALS-Merkmal den genauen Wert an; ein Klick auf den Namen eines Merkmals öffnet seine Typologiekarte.",
      "Bögen auf dem Globus führen von der ausgewählten Sprache zu ihren nächsten Verwandten. Die Zeile zum Stammbaum der Sprachfamilie zeigt ihre Einordnung im Baum von Glottolog.",
@@ -645,7 +647,7 @@
     "h": "Reisen der Sprachen",
     "p": [
      "Die Reisen zeigen auf dem Globus, wie sich eine Sprache von ihrer Ursprache bis heute entwickelt hat: Farbige Ströme breiten sich Etappe für Etappe über die Karte aus, Gebiete füllen sich, und frühere Etappen bleiben als Schichten der Geschichte schwach sichtbar. Umstrittene Deutungen sind gestrichelt gezeichnet. Es gibt Reisen des Deutschen, Aramäischen, Chinesischen, Englischen, Französischen, Hebräischen, Italienischen, Jiddischen, Kurdischen, Maltesischen, Māori (mit einem Abstecher nach Madagaskar), Navajo, Romani, Spanischen, Tschechischen, Türkischen und Ungarischen. Die Reise des Alphabets folgt statt einer Sprache einer Schrift: wie aus dem ägyptischen Bild eines Ochsenkopfes über Phönizier, Griechen und Römer der Buchstabe A wurde; jede Etappe zeigt auf der Karte den Buchstaben ihrer Zeit. Sie lässt sich auch aus der Legende der Karte Schrift und aus dem Steckbrief einer Schrift öffnen.",
-     "Eine Reise öffnet sich über die Gruppe Reisen der Sprachen in den Geschichten der Sprachen, über die nach der Reise benannte Schaltfläche im Steckbrief einer Sprache, etwa Die Reise des Deutschen (Reiter Wissenswertes), oder über einen Link wie thelanguageatlas.com/de/#reise-deutsch.",
+     "Eine Reise öffnet sich über die Gruppe Reisen der Sprachen in den Geschichten der Sprachen, über die nach der Reise benannte Schaltfläche im Steckbrief einer Sprache, etwa Die Reise des Deutschen (Reiter Überblick), oder über einen Link wie thelanguageatlas.com/de/#reise-deutsch.",
      "Das Panel rechts (auf dem Smartphone unter dem Globus) enthält eine Schaltfläche zum Abspielen und Anhalten, einen Schieberegler für die Zeitleiste und eine Liste der Etappen mit Datierung und Text; ein Tippen auf eine Etappe zeigt sie vollständig und hält die Wiedergabe an. Unter den Etappen sind die Quellen aufgeführt. Geschlossen wird eine Reise mit dem Kreuz, der Escape-Taste, der Schaltfläche Ganze Welt oder durch Auswahl einer anderen Sprache.",
      "Die Etappen sind auf Zeitraum und Titel eingeklappt; die aktive Etappe klappt mit dem ganzen Text auf, und das Panel scrollt zu ihr."
     ]

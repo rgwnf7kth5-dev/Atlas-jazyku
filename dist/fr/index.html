@@ -1772,6 +1772,21 @@ html[lang="en"] .do-ceka-otazka{quotes:"“" "”"} html[lang="it"] .do-ceka-ota
 .zaloha-katalog a{color:var(--cyan); font-weight:600}
 @keyframes zaloha-ukaz{to{opacity:1; height:auto; padding-block:8px}}
 
+/* přestavba karty (12. 12. 2026): štítek je tlačítko, které otevře záložku s podrobnostmi; cesta rodokmenem je uvnitř záložky Rodina */
+button.stitek{font:inherit; color:inherit; width:100%; text-align:start; cursor:pointer; position:relative; padding-inline-end:18px !important}
+button.stitek::after{content:"›"; position:absolute; inset-inline-end:2px; top:50%; transform:translateY(-52%); color:var(--text3); font-size:1.05rem; transition:transform .18s, color .18s}
+[dir="rtl"] button.stitek::after{content:"‹"}
+button.stitek:hover::after, button.stitek:focus-visible::after{color:var(--akcent, var(--cyan)); transform:translate(2px,-52%)}
+[dir="rtl"] button.stitek:hover::after{transform:translate(-2px,-52%)}
+button.stitek:hover .st-hodnota{text-decoration:underline; text-decoration-color:var(--text3); text-underline-offset:3px}
+button.stitek:focus-visible{outline:2px solid var(--cyan); outline-offset:2px; border-radius:6px}
+.k-cesta.v-zalozce, .scena:not(.rezim-brana) .k-cesta.v-zalozce{margin:6px 0 0; padding:0; border:0; background:none}
+.k-cesta.v-zalozce::before{display:none}
+@media (prefers-reduced-motion: reduce){ button.stitek::after{transition:none} }
+button.stitek:disabled{cursor:default; color:inherit}
+button.stitek:disabled::after{display:none}
+button.stitek:disabled .st-hodnota{text-decoration:none}
+
 /* ---------- jazyky starověku: stránka o civilizaci jako list ilustrované encyklopedie (okno nad glóbem i web) ----------
    Papír a inkoust jako u akvarelů na kartách; v tmavém vzhledu sépiová noc. Barvy jen tady, přes --civ-*. */
 .civ{
@@ -2322,7 +2337,7 @@ html[lang="en"] .do-ceka-otazka{quotes:"“" "”"} html[lang="it"] .do-ceka-ota
  <dialog class="civ-okno" id="civ-okno" aria-labelledby="civ-nadpis"></dialog>
 </div>
 
-<script src="../js/texty-fr.47c6b7b74b.js"></script>
-<script src="../js/atlas.443c70d17d.js"></script>
+<script src="../js/texty-fr.896702474f.js"></script>
+<script src="../js/atlas.7386296e0a.js"></script>
 </body>
 </html>
