@@ -133,9 +133,49 @@ function jenJazyky(o) {
   return n;
 }
 /* skript stránky s daty; na webu je jeden pro všechny jazykové verze (jazyk si přečte z <html lang>) */
+/* Web (audit 12. 12. 2026: úvodní soubor měl přes 10 MB): jádro js/atlas.<otisk>.js nese jen češtinu a angličtinu, texty každého
+   dalšího jazyka jsou zvlášť v js/texty-<jazyk>.<otisk>.js a stránka toho jazyka si je načte před jádrem. rozdel() z dat vyjme
+   klíče dalších jazyků (stejně jako jenJazyky) a zapamatuje si je v pořadí průchodu; v prohlížeči je __dopln() v app.js stejným
+   průchodem vrátí na místo. Oba průchody musí zůstat shodné. */
+const DOPLN_V_PROHLIZECI = (() => { const m = aplikace.match(/function __dopln\(nazev, h\)\{[\s\S]*?\n\}\n/);
+  if (!m) throw new Error("V app.js chybí funkce __dopln.");
+  return new Function("window", "nazev", "h", m[0] + "return __dopln(nazev, h);").bind(null); })();
+const serazene = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v);
+const TEXTY_WEBU = Object.fromEntries(DALSI.map(l => [l, { lang: l, d: {} }]));
+function rozdel(nazev, h) {
+  const hodnoty = Object.fromEntries(DALSI.map(l => [l, []]));
+  const jdi = o => {
+    if (Array.isArray(o)) return o.map(jdi);
+    if (!o || typeof o !== "object") return o;
+    const n = {}, jaz = "en" in o;
+    if (jaz) for (const l of DALSI) hodnoty[l].push(l in o && o[l] !== null ? o[l] : null);
+    for (const [k, v] of Object.entries(o)) if (!(jaz && DALSI.includes(k))) n[k] = jdi(v);
+    return n;
+  };
+  const bez = jdi(h);
+  if (!hodnoty[DALSI[0]].length) return { bez, je: false };
+  for (const l of DALSI) TEXTY_WEBU[l].d[nazev] = hodnoty[l];
+  // pojistka: vrácení textů v prohlížeči musí dát přesně původní data (jen bez ostatních dalších jazyků)
+  for (const l of DALSI) {
+    const zpet = DOPLN_V_PROHLIZECI({ ATLAS_TEXTY: { lang: l, d: { [nazev]: hodnoty[l] } } }, nazev, JSON.parse(JSON.stringify(bez)));
+    const jen = o => Array.isArray(o) ? o.map(jen) : !o || typeof o !== "object" ? o
+      : Object.fromEntries(Object.entries(o).filter(([k, v]) => !("en" in o && DALSI.includes(k) && (k !== l || v === null))).map(([k, v]) => [k, "en" in o && k === l ? v : jen(v)]));
+    if (serazene(zpet) !== serazene(jen(h))) throw new Error(`Rozdělení textů podle jazyka (${nazev}, ${l}) nevrací původní data.`);
+  }
+  return { bez, je: true };
+}
 function skriptStranky(vychozi, artefakt) {
-  const doSkriptu = h => doSkriptuVse(artefakt ? jenJazyky(h) : h);
-  const jenJ = h => artefakt ? jenJazyky(h) : h;
+  let poradi = 0;
+  const doSkriptu = h => {
+    if (artefakt) return doSkriptuVse(jenJazyky(h));
+    const n = "d" + (poradi++), r = rozdel(n, h);
+    return r.je ? `__dopln("${n}",${doSkriptuVse(r.bez)})` : doSkriptuVse(r.bez);
+  };
+  const jenJ = (h, n) => artefakt ? jenJazyky(h) : rozdel(n, h).bez;
+  if (!artefakt) for (const l of DALSI) {
+    TEXTY_WEBU[l].nazvy = Object.fromEntries(glottolog.body.map((b, i) => [i, NAZVY[l].jazyky[b[6]]]).filter(x => x[1]));
+    TEXTY_WEBU[l].vetveJ = json(`data/glottolog-branches.${l}.json`);
+  }
   const skript = aplikace
     .replace("/*__UI__*/null", () => doSkriptu(UI))
     .replace('/*__VYCHOZI__*/"cs"', () => vychozi)
@@ -163,12 +203,12 @@ function skriptStranky(vychozi, artefakt) {
     .replace("/*__TYPOLOGIE__*/null", () => { const d = json("data/typologie.json"), p = json("data/typologie-popis.json");   // typologické mapy (WALS)
       return doSkriptu({ oblasti: p.oblasti, vlastnosti: p.vlastnosti.map(function(v, k){ return Object.assign({}, v, d.vlastnosti[k]); }) }); })
     .replace("/*__PODROBNOSTI__*/null", () => doSkriptuVse({ uzly: podrobnosti.uzly, nad: podrobnosti.nad,
-                                                          staty: jenJ({ ...podrobnosti.staty, ...Object.fromEntries(DALSI.map(l => [l, NAZVY[l].staty])) }), udhr: podrobnosti.udhr, mapaStatu: podrobnosti.mapaStatu,
-                                                          pisma: jenJ({ ...podrobnosti.pisma, ...Object.fromEntries(DALSI.map(l => [l, { ...podrobnosti.pisma.en, ...NAZVY[l].pisma }])) }), atlasCldr: podrobnosti.atlasCldr,
+                                                          staty: jenJ({ ...podrobnosti.staty, ...Object.fromEntries(DALSI.map(l => [l, NAZVY[l].staty])) }, "PDstaty"), udhr: podrobnosti.udhr, mapaStatu: podrobnosti.mapaStatu,
+                                                          pisma: jenJ({ ...podrobnosti.pisma, ...Object.fromEntries(DALSI.map(l => [l, { ...podrobnosti.pisma.en, ...NAZVY[l].pisma }])) }, "PDpisma"), atlasCldr: podrobnosti.atlasCldr,
                                                           // jména teček v dalších jazycích: index tečky → jméno (CLDR); bez jména zůstane anglické z Glottologu
-                                                          nazvy: Object.fromEntries(DALSI.filter(l => !artefakt || !VYNECHAT.includes(l)).map(l => [l, Object.fromEntries(glottolog.body.map((b, i) => [i, NAZVY[l].jazyky[b[6]]]).filter(x => x[1]))])),
+                                                          nazvy: Object.fromEntries(DALSI.filter(l => artefakt && !VYNECHAT.includes(l)).map(l => [l, Object.fromEntries(glottolog.body.map((b, i) => [i, NAZVY[l].jazyky[b[6]]]).filter(x => x[1]))])),
                                                           radky: podrobnosti.radky, vetve: json("data/glottolog-branches.cs.json"),
-                                                          vetveJ: Object.fromEntries(DALSI.filter(l => !artefakt || !VYNECHAT.includes(l)).map(l => [l, json(`data/glottolog-branches.${l}.json`)])),   // názvy větví v dalších jazycích
+                                                          vetveJ: Object.fromEntries(DALSI.filter(l => artefakt && !VYNECHAT.includes(l)).map(l => [l, json(`data/glottolog-branches.${l}.json`)])),   // názvy větví v dalších jazycích
                                                           nareci: glottolog.body.map(b => nareci[b[6]] || ""), nareciCs: json("data/nareci-cs.json") }));
   // pojistka: rozbitý skript by stránku úplně vyřadil (stalo se při úklidu kódu), proto ho build zkusí přeložit
   try { new Function(skript); } catch (e) { throw new Error(`Skript stránky má chybu syntaxe: ${e.message}`); }
@@ -179,9 +219,11 @@ function skriptStranky(vychozi, artefakt) {
 // vložený přímo do každé stránky a stahoval se znovu při každé návštěvě i při přechodu mezi / a /en/.
 const skriptWebu = knihovny.join("\n;\n") + "\n;\n" +
   // pojistka: na anglické doméně angličtina, i kdyby pravidlo v netlify.toml nevrátilo anglickou stránku
-  skriptStranky(`${JSON.stringify(DALSI)}.indexOf(document.documentElement.lang) >= 0 ? document.documentElement.lang : ` +
+  skriptStranky(`window.ATLAS_TEXTY && window.ATLAS_TEXTY.lang === document.documentElement.lang ? document.documentElement.lang : ${JSON.stringify(DALSI)}.indexOf(document.documentElement.lang) >= 0 ? "en" : ` +
     'document.documentElement.lang === "en" || /(^|\\.)thelanguageatlas\\.com$/.test(location.hostname) ? "en" : "cs"', false);
 const souborSkriptu = `js/atlas.${crypto.createHash("sha256").update(skriptWebu).digest("hex").slice(0, 10)}.js`;
+const textyWebu = Object.fromEntries(DALSI.map(l => { const t = "window.ATLAS_TEXTY=" + doSkriptuVse(TEXTY_WEBU[l]) + ";";
+  return [l, { text: t, soubor: `js/texty-${l}.${crypto.createHash("sha256").update(t).digest("hex").slice(0, 10)}.js` }]; }));
 
 const LOCALE = { cs: "cs_CZ", en: "en_GB", it: "it_IT", de: "de_DE", fr: "fr_FR", he: "he_IL", zh: "zh_CN" };
 function sestav(lang, { odkazy, artefakt }) {
@@ -199,7 +241,7 @@ function sestav(lang, { odkazy, artefakt }) {
   // artefakt musí být jeden soubor, proto v něm zůstává všechno vložené
   const skripty = artefakt
     ? knihovny.map(k => `<script>${k}</script>`).join("\n") + `\n<script>${skriptStranky(JSON.stringify(lang), true)}</script>`
-    : `<script src="${lang === "cs" ? "" : "../"}${souborSkriptu}"></script>`;
+    : (textyWebu[lang] ? `<script src="../${textyWebu[lang].soubor}"></script>\n` : "") + `<script src="${lang === "cs" ? "" : "../"}${souborSkriptu}"></script>`;
 
   const hlavicka =
     `<title>${escHtml(T.nazev)}</title>\n` +
@@ -251,6 +293,7 @@ for (const l of DALSI) fs.mkdirSync(path.join(KOREN, "dist", l), { recursive: tr
 fs.rmSync(path.join(KOREN, "dist/js"), { recursive: true, force: true });   // starý skript s jiným otiskem pryč
 fs.mkdirSync(path.join(KOREN, "dist/js"), { recursive: true });
 fs.writeFileSync(path.join(KOREN, "dist", souborSkriptu), skriptWebu);
+for (const l of DALSI) fs.writeFileSync(path.join(KOREN, "dist", textyWebu[l].soubor), textyWebu[l].text);
 fs.writeFileSync(path.join(KOREN, "dist/index.html"), cs.dokument);
 fs.writeFileSync(path.join(KOREN, "dist/en/index.html"), en.dokument);
 for (const l of DALSI) fs.writeFileSync(path.join(KOREN, `dist/${l}/index.html`), dalsi[l].dokument);
@@ -350,7 +393,7 @@ fs.writeFileSync(path.join(KOREN, "dist/_headers"), `/js/*\n  Cache-Control: pub
 const kb = s => (Buffer.byteLength(s) / 1024).toFixed(0) + " kB";
 console.log(`stránky jazyků: ${stranky.length} (včetně přehledů a O datech)`);
 console.log(`dist/index.html (česky) ${kb(cs.dokument)}, dist/en/index.html (anglicky) ${kb(en.dokument)}, ` +
-  DALSI.map(l => `dist/${l}/index.html ${kb(dalsi[l].dokument)}, `).join("") + `dist/${souborSkriptu} ${kb(skriptWebu)}`);
+  DALSI.map(l => `dist/${l}/index.html ${kb(dalsi[l].dokument)}, `).join("") + `dist/${souborSkriptu} ${kb(skriptWebu)}` + DALSI.map(l => `, texty-${l} ${kb(textyWebu[l].text)}`).join(""));
 
 if (slozkaArtefaktu) {
   fs.mkdirSync(slozkaArtefaktu, { recursive: true });

@@ -418,7 +418,25 @@ neověřitelné, zkusit na webu); (F5) `dotazSkupina.eu` – popisek „jazyky �
 (F6) `vykresliOdpovedAI`: odrážky a **tučně** bez vkládání HTML. Texty: nahuatl (české rajče je z „rajské jablko“), Den ukrajinského
 písemnictví a jazyka 27. 10. (od 2023, dřív 9. 11.), skotská gaelština (zákon 2005 × úřední status od 30. 11. 2025), jakutština „patří
 k nejseverněji rozšířeným“ (nejsevernější je dolganština), abcházština „dva fonémy“, návod – putování čínštiny. Nové texty v he a zh bez
-nezávislé kontroly. **Zbývá z auditu (datová verze, čeká na rozhodnutí):** kontext vitality u slovenštiny, ukrajinštiny, lotyštiny (komentář
+nezávislé kontroly. **Druhá část auditu (12. 12. 2026, uživatel: „pokračuj postupně ve všem 1–6 a potom to na web pusť celé najednou“; na webu):**
+(1) **rozsah údajů karty** – `data/karty-rozsah.json` (`vitalitaCast`: sk, uk, lv, ca – stupeň Glottologu se týká jen části variet; `souhrnne`:
+souhrnné karty, kde tečka je jedna varieta; `komentare`: původní komentář AES z Glottologu, ukazuje se v oddílu vitality jako podklad);
+štítek vitality má dovětek „jen část variet“ / „jedna varieta“ (`rozsahKarty`, texty `vitCast…`, `kartaVarieta`), statické stránky také.
+(2) **opravy úředního statusu** `data/uredni-opravy.json` (glottocode → stát → stupeň se zdrojem; build je použije po CLDR): francouzština
+v Alžírsku 2 (de facto), arabština v Izraeli **4 = zvláštní status** (zákon 2018; nový stupeň, `uredniStav[4]`). CLDR vede francouzštinu jako
+úřední i v TN, ML, BF, NE – neopraveno, ověřit. (3) Věta ve srovnání: „V použité klasifikaci Glottologu se jejich větve sbíhají až u prajazyka
+celé rodiny“ (ne „první rozdělení rodiny“). (4) **Počty**: čipy rodin, karta dotazu a seznam počítají i jazyky atlasu bez tečky
+(`atlasBezTecky`), takže čip i seznam ukazují totéž (indoevropská 588). (5) **Historie**: výběr jazyka zapisuje `pushState` (`zapisOdkaz`),
+Zpět/Vpřed prochází vybrané jazyky (`popstate`, `ctuOdkaz`); v artefaktu dál `replaceState`. (6) **Záložní odkaz na katalog**
+(`#zaloha-katalog` před `<main>`): bez JavaScriptu hned, jinak po 8 s, když se program nenačte; program ho při startu schová.
+(7) **Jádro jen cs + en, další jazyky zvlášť**: `dist/js/atlas.<otisk>.js` má ~5,2 MB (dřív 10,4), texty it/de/fr/he/zh jsou
+v `dist/js/texty-<jazyk>.<otisk>.js` (~1 MB) a načte je jen stránka toho jazyka před jádrem (`window.ATLAS_TEXTY`). Build je vyjímá
+funkcí `rozdel()` (build.mjs), prohlížeč vrací `__dopln()` (app.js) – **oba průchody musí zůstat shodné**, build to při každém sestavení
+ověřuje a jinak spadne. `DALSI_JAZYKY` v prohlížeči je proto jen jazyk stránky (nebo nic). **Přepnutí na jazyk, který stránka nenese,
+je běžný přechod na jeho adresu** (odkaz v přepínači se `#odkazem`); cs ↔ en a zpět do jazyka stránky se přepíná na místě. Hledání
+v české a anglické verzi tím nezná italské, německé… názvy (jako v artefaktu). Nová data s překlady musí jít přes `doSkriptu` (ne
+`doSkriptuVse`), jinak zůstanou v jádru všechny jazyky.
+**Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy), přestavba karty (zdvojené údaje) – čeká na rozhodnutí.
 Glottologu se týká jen některých variet), souhrnné karty × jedna varieta (kečuánština, tamazight, fulbština, romština, čuangština, krijština,
 nahuatl), úřední status z CLDR (francouzština v Alžírsku, arabština v Izraeli), věta o „prvním rozdělení rodiny“ ve srovnání, sjednocení
 počtů 7 970 × 7 967 a 586 × 588, rozdělení 10 MB skriptu, historie Zpět/Vpřed, viditelný odkaz na katalog bez JavaScriptu.

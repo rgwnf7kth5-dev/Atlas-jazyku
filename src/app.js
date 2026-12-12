@@ -1,6 +1,21 @@
 /* Atlas jazyků – glóbus, police jazyků a karty. Build sem vkládá data i texty rozhraní. */
 (function(){
 "use strict";
+/* Na webu nese jádro jen češtinu a angličtinu; texty dalšího jazyka stránky jsou v js/texty-<jazyk>.js (window.ATLAS_TEXTY)
+   a tady se vracejí na místo – stejným průchodem, jakým je build vyjmul (rozdel() v build.mjs; oba musí zůstat shodné). */
+function __dopln(nazev, h){
+  const X = window.ATLAS_TEXTY, p = X && X.d && X.d[nazev];
+  if (!p) return h;
+  const l = X.lang; let k = 0;
+  (function jdi(o){
+    if (Array.isArray(o)) { o.forEach(jdi); return; }
+    if (!o || typeof o !== "object") return;
+    const kl = Object.keys(o);
+    if ("en" in o) { const v = p[k++]; if (v !== null && v !== undefined) o[l] = v; }
+    kl.forEach(function(x){ jdi(o[x]); });
+  })(h);
+  return h;
+}
 const UI = /*__UI__*/null;             // texty rozhraní obou jazyků {cs, en}
 const VYCHOZI = /*__VYCHOZI__*/"cs";   // jazyk, ve kterém stránka startuje
 const ARTEFAKT = /*__ARTEFAKT__*/false;
@@ -12,6 +27,8 @@ const REJSTRIK = /*__REJSTRIK__*/null;
 const STAROVEK_DATA = /*__STAROVEK__*/null || {civilizace: [], foto: {}};   // stránky o civilizacích starověku (data/starovek.json)
 const VYMYSLENE = /*__VYMYSLENE__*/null; // jazyky z knih a filmů, jen v Bráně do jiných světů („mellon“)
 const PD = /*__PODROBNOSTI__*/null;   // podrobnosti k tečkám (Glottolog, WALS, PHOIBLE, UDHR, CLDR)
+if (!ARTEFAKT && window.ATLAS_TEXTY) { __dopln("PDstaty", PD.staty); __dopln("PDpisma", PD.pisma);
+  PD.nazvy[window.ATLAS_TEXTY.lang] = window.ATLAS_TEXTY.nazvy || {}; PD.vetveJ[window.ATLAS_TEXTY.lang] = window.ATLAS_TEXTY.vetveJ || {}; }
 const IKONY = /*__IKONY__*/null || {};     // obrázky medailonů pod glóbem (static/ikony/)
 document.querySelectorAll(".med-obr[data-ikona]").forEach(function(i){ const u = IKONY[i.dataset.ikona]; if (u) i.style.backgroundImage = "url(" + u + ")"; });
 const PUTOVANI = /*__PUTOVANI__*/null || [];   // putování jazyka (data/putovani.json): etapy s oblastmi a proudy na glóbu
