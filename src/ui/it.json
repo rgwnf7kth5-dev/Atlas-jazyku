@@ -1130,7 +1130,7 @@
  "ovlNahodaNic": "Nessuna lingua corrisponde ai filtri attivi. Il filtro si può annullare sopra il globo.",
  "zalohaKatalog": "Il globo non si carica? L’elenco testuale delle lingue con il saluto funziona anche senza.",
  "vitCastStitek": "solo alcune varietà",
- "vitCast": "La valutazione ripresa dalla fonte riguarda solo alcune varietà comprese in questa voce di Glottolog. Non può essere estesa senz’altro alla lingua nel suo insieme.",
+ "vitCast": "Glottolog attribuisce a questa voce un grado peggiore solo per via di varietà minori che vi include (si veda la nota sulla fonte qui sotto). La lingua nel suo insieme viene trasmessa ai bambini senza interruzione e ha uno status ufficiale; l’atlante la indica quindi come sicura.",
  "vitPodklad": "Voce originale della fonte: {x}",
  "vitDruhy": "La fonte indica l’uso solo come seconda lingua: la comunità tradizionale di parlanti nativi è scomparsa, ma la lingua continua a essere studiata e usata.",
  "kartaVarieta": "Scheda riassuntiva. Il numero di parlanti riguarda l’intero gruppo; vitalità, dialetti, struttura e posizione sul globo appartengono a una sola voce di Glottolog: {x}.",

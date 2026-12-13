@@ -1033,7 +1033,7 @@
  "ovlNahodaNic": "Zapnutým filtrům nevyhovuje žádný jazyk. Filtr lze zrušit nahoře nad glóbem.",
  "zalohaKatalog": "Glóbus se nenačetl? Textový seznam jazyků s pozdravem funguje i bez něj.",
  "vitCastStitek": "jen část variet",
- "vitCast": "Převzaté hodnocení se vztahuje jen k některým varietám zahrnutým v tomto záznamu Glottologu. Nelze je bez dalšího vztáhnout na jazyk jako celek.",
+ "vitCast": "Glottolog u tohoto záznamu uvádí horší stupeň jen kvůli menším varietám, které pod něj řadí (viz podklad níže). Jazyk jako celek se dětem předává bez přerušení a má úřední postavení, atlas ho proto vede jako bezpečný.",
  "vitPodklad": "Původní záznam zdroje: {x}",
  "vitDruhy": "Zdroj uvádí užívání jen jako druhého jazyka: tradiční komunita rodilých mluvčích zanikla, jazyk se však dál učí a používá.",
  "kartaVarieta": "Souhrnná karta. Počet mluvčích se týká celé skupiny; vitalita, nářečí, stavba a poloha na glóbu patří jednomu záznamu Glottologu: {x}.",

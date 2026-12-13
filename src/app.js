@@ -3572,7 +3572,7 @@ function ukazKartu(j){
   stitek(znakAtlas ? T.uzivateluZnak : T.mluvcich, pocetMluvcich(j.mlu), null, T.odhad, zalMluvci);
   stitek(T.rodina, j.rod, null, null, T.rodina);
   const rz = rozsahKarty(j.id, bodJ);
-  if (stupenJ >= 0) stitek(T.vitalita, (znakAtlas ? T.aesZnak : T.aes)[stupenJ][0], stupenJ, rz.cast ? T.vitCastStitek : rz.souhrn ? T.vitVarietaStitek : null, zalMluvci);
+  if (stupenJ >= 0) stitek(T.vitalita, (znakAtlas ? T.aesZnak : T.aes)[stupenJ][0], stupenJ, rz.souhrn ? T.vitVarietaStitek : null, zalMluvci);
 
   const fakt = prvek("section", "fakt-oddil");
   fakt.appendChild(prvek("p", "fakt", j.fakt));
@@ -5577,7 +5577,7 @@ function rozsahKarty(id, i){
 /* dovětek ke stupni vitality všude, kde se stupeň vypisuje mimo kartu (srovnání, stránka Vitalita, odpovědi AI) */
 function dovetekRozsahu(id, i){
   const rz = rozsahKarty(id, i);
-  return rz.cast ? zavorka(T.vitCastStitek) : rz.souhrn ? zavorka(T.vitVarietaStitek) : "";
+  return rz.souhrn ? zavorka(T.vitVarietaStitek) : "";   // část variet: stupeň je už opravený na jazyk jako celek (build), dovětek netřeba
 }
 function jmenoZaznamu(i){ const a = jmenoBodu(i), b = B[i][0]; return a !== b ? a + zavorka(b) : b; }
 const KOD_PISMA = {};

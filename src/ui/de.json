@@ -1129,7 +1129,7 @@
  "ovlNahodaNic": "Keine Sprache entspricht den aktiven Filtern. Der Filter lässt sich über dem Globus aufheben.",
  "zalohaKatalog": "Der Globus lädt nicht? Die Textliste der Sprachen mit Gruß funktioniert auch ohne ihn.",
  "vitCastStitek": "nur einige Varietäten",
- "vitCast": "Die übernommene Einstufung bezieht sich nur auf einige Varietäten, die dieser Glottolog-Eintrag umfasst. Sie lässt sich nicht ohne Weiteres auf die Sprache als Ganzes übertragen.",
+ "vitCast": "Glottolog stuft diesen Eintrag nur wegen kleinerer Varietäten, die er darunter führt, schlechter ein (siehe Quellenhinweis unten). Die Sprache als Ganzes wird ohne Unterbrechung an Kinder weitergegeben und hat amtlichen Status; der Atlas führt sie deshalb als sicher.",
  "vitPodklad": "Ursprünglicher Eintrag der Quelle: {x}",
  "vitDruhy": "Die Quelle verzeichnet nur die Verwendung als Zweitsprache: Die traditionelle Gemeinschaft der Muttersprachler ist verschwunden, die Sprache wird aber weiterhin gelernt und verwendet.",
  "kartaVarieta": "Sammelsteckbrief. Die Sprecherzahl gilt für die ganze Gruppe; Vitalität, Dialekte, Bau und die Lage auf dem Globus gehören zu einem einzelnen Glottolog-Eintrag: {x}.",

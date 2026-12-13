@@ -460,6 +460,13 @@ k záložkám; výsledky hledání mají nadpisy „S pozdravem a zajímavostí 
 článek má obsah s odkazy na oddíly (`obsahClanku`, od 4 oddílů) a tlačítko „Na začátek“; telefon: pružná mřížka medailonů, `dvh` pro
 výšku listu, křížek a přepínač vzhledu 44 px. Neuděláno: odkaz z článku na samostatnou stránku (cesty stránek zná jen stranky.mjs),
 přejmenování „Jazyky starověku“, bibliografie jako odkazy. Nové texty v 7 jazycích bez nezávislé kontroly.
+**Vitalita jazyka jako celku (13. 12. 2026, uživatel ke kartě slovenštiny se stupněm „Zranitelný“: „tohle mě zlobí, Slováci by byli hodně
+naštvaní“):** u karet z `vitalitaCast` (sk, uk, lv, ca) vede Glottolog horší stupeň jen kvůli menším varietám pod týmž záznamem (východoslovenská
+nářečí a vojvodinská rusínština, polesština, latgalština, algherská katalánština). **Build jim proto nastaví stupeň 0 = bezpečný**
+(`build.mjs`, hned po načtení `podrobnosti`), takže tečka, karta, srovnání, AI, statická stránka i počty na stránce Vitalita říkají totéž;
+dovětek „jen část variet“ zanikl. Karta v oddílu vitality vysvětlí odchylku od Glottologu (`vitCast`) a ukáže původní záznam zdroje.
+Je to vědomá odchylka od zdroje – další jazyk přidat do `vitalitaCast` jen tehdy, když komentář AES jmenuje pouze dílčí variety.
+Nový text `vitCast` v 7 jazycích bez nezávislé kontroly.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**

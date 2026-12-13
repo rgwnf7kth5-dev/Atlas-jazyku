@@ -1033,7 +1033,7 @@
  "ovlNahodaNic": "No language matches the active filters. The filter can be cleared above the globe.",
  "zalohaKatalog": "Globe not loading? The text list of languages with greetings works without it.",
  "vitCastStitek": "some varieties only",
- "vitCast": "The assessment taken from the source refers only to some varieties included in this Glottolog record. It cannot simply be applied to the language as a whole.",
+ "vitCast": "Glottolog gives this record a lower rating only because of smaller varieties it files under it (see the source note below). The language as a whole is passed on to children without interruption and has official status, so the atlas lists it as safe.",
  "vitPodklad": "Original source record: {x}",
  "vitDruhy": "The source records use as a second language only: the traditional community of native speakers has disappeared, but the language is still learned and used.",
  "kartaVarieta": "Summary card. The speaker count covers the whole group; vitality, dialects, structure and the position on the globe belong to a single Glottolog record: {x}.",

@@ -323,7 +323,7 @@ ${dlazdice(serazene)}`;
       if (j.mluvcich) udaje.push([znakovy ? S.uzivatelu : T.mluvcich, Math.round(j.mluvcich * 1e6) < 100 ? T.hrstka : lidi(lang, T, Math.round(j.mluvcich * 1e6)) + " (" + T.odhad + ")"]);
       if (P.rodina) udaje.push([T.rodina, P.rodina]);
       /* rozsah hodnocení vitality (audit 12. 12. 2026): u části karet se týká jen některých variet, u souhrnných karet jedné variety */
-      const pozVit = ROZSAH.vitalitaCast.includes(j.id) ? T.vitCastStitek : ROZSAH.souhrnne.includes(j.id) ? T.vitVarietaStitek : "";
+      const pozVit = ROZSAH.souhrnne.includes(j.id) ? T.vitVarietaStitek : "";
       if (r && r[0] >= 0) udaje.push([T.vitalita, (znakovy ? T.aesZnak : T.aes)[r[0]][0] + (pozVit ? (lang === "zh" ? "（" + pozVit + "）" : " (" + pozVit + ")") : "")]);
       const st = staty(j, lang), carka = lang === "zh" ? "、" : ", ", zav = x => lang === "zh" ? "（" + x + "）" : " (" + x + ")";   // čínsky plnošířková interpunkce
       if (st.length) udaje.push([znakovy ? S.kdeZnakuje : S.kdeMluvi, st.join(carka)]);   // celý výčet (audit 13. 12. 2026: zkrácený seznam neměl kde rozbalit)
@@ -426,7 +426,7 @@ ${N.oddily.map(o => `<h2>${escHtml(o.h)}</h2>\n${o.p.map(p => `<p>${escHtml(p)}<
       const tabulka = (radky, sloupce) => `<table class="vs-tab"><thead><tr>${sloupce.map(x => `<th>${escHtml(x)}</th>`).join("")}</tr></thead><tbody>${radky.sort((a, b) => b.n - a.n).map(r => {
         const oh = [1, 2, 3, 4].reduce((a, v) => a + (r.v[v] || 0), 0);
         return `<tr><th>${escHtml(r.nazev)}<span class="vs-skladba" aria-hidden="true">${PORADI.filter(v => r.v[v]).map(v => `<i style="flex-grow:${r.v[v]};background:var(--vit${v < 0 ? "-nic" : "-" + v})"></i>`).join("")}</span></th><td>${cislo(lang, r.n)}</td><td>${cislo(lang, oh)} (${pr(oh, r.n)})</td><td>${cislo(lang, r.v[5] || 0)}</td></tr>`; }).join("")}</tbody></table>`;
-      const dovR = id => { const x = ROZSAH.vitalitaCast.includes(id) ? T.vitCastStitek : ROZSAH.souhrnne.includes(id) ? T.vitVarietaStitek : ""; return x ? (lang === "zh" ? "（" + x + "）" : " (" + x + ")") : ""; };
+      const dovR = id => { const x = ROZSAH.souhrnne.includes(id) ? T.vitVarietaStitek : ""; return x ? (lang === "zh" ? "（" + x + "）" : " (" + x + ")") : ""; };
       const atlasOhr = jazyky.map(j => ({ j, v: j.id in bodJazyka ? vit(bodJazyka[j.id]) : -1 })).filter(r => r.v >= 1 && r.v !== 5)
         .sort((a, b) => (b.v === 6 ? 0.5 : b.v) - (a.v === 6 ? 0.5 : a.v) || a.j[lang].nazev.localeCompare(b.j[lang].nazev, lang));
       const prob = []; for (let i = 0; i < N; i++) if (vit(i) === 6) prob.push(i);

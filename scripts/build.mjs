@@ -28,6 +28,15 @@ const podrobnosti = json("data/podrobnosti.json");
     for (const [st, o] of Object.entries(staty)) { if (o.stav == null) m.delete(st); else m.set(st, String(o.stav)); }
     r[14] = Array.from(m, ([st, v]) => st + v).join(" ");
   } }
+/* vitalita jazyka jako celku (13. 12. 2026, uživatel: slovenština jako „zranitelná“ je nepřijatelná): u karet z vitalitaCast vede Glottolog
+   horší stupeň jen kvůli menším varietám zařazeným pod týž záznam (východoslovenská nářečí, latgalština, polesština, algherská katalánština).
+   Jazyk jako celek je bezpečný – tečka, karta, srovnání i počty na stránce Vitalita proto mají stupeň 0; karta to vysvětlí a ukáže podklad. */
+{ const rz = json("data/karty-rozsah.json");
+  for (const id of rz.vitalitaCast) {
+    const i = glottolog.body.findIndex(b => b[5] === id);
+    if (i < 0) throw new Error("data/karty-rozsah.json: jazyk " + id + " nemá tečku");
+    podrobnosti.radky[i][0] = 0;
+  } }
 const rodinyCz = json("data/glottolog-families.cs.json");
 /* jazyky webu: čeština a angličtina jsou úplné; další (italština od 2. 10. 2026) se doplňují postupně a co v nich chybí,
    bere se z angličtiny – texty rozhraní po klíčích (spoj), data v prohlížeči (doplnJazyky v app.js) */

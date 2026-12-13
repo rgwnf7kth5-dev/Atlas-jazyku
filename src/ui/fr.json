@@ -1139,7 +1139,7 @@
  "ovlNahodaNic": "Aucune langue ne correspond aux filtres actifs. Le filtre peut être annulé au-dessus du globe.",
  "zalohaKatalog": "Le globe ne se charge pas ? La liste textuelle des langues avec salutation fonctionne sans lui.",
  "vitCastStitek": "certaines variétés seulement",
- "vitCast": "L’évaluation reprise de la source ne concerne que certaines variétés comprises dans cette entrée de Glottolog. Elle ne peut pas être étendue telle quelle à la langue dans son ensemble.",
+ "vitCast": "Glottolog attribue à cette entrée un degré moins favorable uniquement en raison de variétés plus petites qu’il y rattache (voir la note sur la source ci-dessous). La langue dans son ensemble est transmise aux enfants sans interruption et a un statut officiel ; l’atlas la classe donc comme sûre.",
  "vitPodklad": "Entrée d’origine de la source : {x}",
  "vitDruhy": "La source indique un usage comme langue seconde uniquement : la communauté traditionnelle de locuteurs natifs a disparu, mais la langue continue d’être apprise et utilisée.",
  "kartaVarieta": "Fiche de synthèse. Le nombre de locuteurs concerne l’ensemble du groupe ; la vitalité, les dialectes, la structure et la position sur le globe relèvent d’une seule entrée de Glottolog : {x}.",
