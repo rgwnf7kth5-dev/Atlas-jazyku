@@ -452,8 +452,8 @@ statická stránka vypisuje státy celé. Nový zkrácený výčet dělat touto 
 původ je sporný, španělské tomate z nahuatlu“ (rajče i italské pomodoro z nahuatlu nejsou), 7 jazyků. (6) U souhrnné karty má údaj Wikidat
 dovětek `mluvciWdVarieta`. Nové texty v it/de/fr/he/zh bez nezávislé kontroly. **Návrh auditu „hledání nad Jazyk dne“ neprovádět bez
 souhlasu** – uživatel 25. 11. chtěl Jazyk dne nahoře.
-**Opravná verze z 13. 12. je na webu** (uživatel: „ostatní opravené věci pusť na web“). **Designové úpravy podle téhož auditu – zatím jen
-na větvi a v náhledu, čekají na souhlas** (blok „ÚPRAVY PODLE KONTROLY DESIGNU“ na konci `styles.css`): Jazyk dne **zůstává nahoře**, ale
+**Opravná verze z 13. 12. je na webu** (uživatel: „ostatní opravené věci pusť na web“). **Designové úpravy podle téhož auditu jsou na webu
+od 13. 12. 2026 (uživatel po náhledu: „ano“)** (blok „ÚPRAVY PODLE KONTROLY DESIGNU“ na konci `styles.css`): Jazyk dne **zůstává nahoře**, ale
 kompaktní (malba 104 px vlevo, výška ~240 místo ~430 px; hledání začíná o 190 px výš); text karty 15,2 px, poznámka o rozsahu 14 px,
 záložky 14 px (do 400 px šířky 12,5 px a šířka podle textu – německé se jinak ořezávaly); klepnutí na souhrnný štítek kartu posune
 k záložkám; výsledky hledání mají nadpisy „S pozdravem a zajímavostí (n)“ / „Záznamy rejstříku (n)“ (`seznamSKartou`, `seznamZaznamy`);
