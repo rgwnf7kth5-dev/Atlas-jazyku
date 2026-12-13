@@ -5565,7 +5565,7 @@ function popisJazykaAI(L){
     staty: staty.slice(0, 20),
     uredni_ve_statech: u.uredni.filter(function(s){ return s.slice(2) === "1"; }).map(function(s){ return PD.staty[T.lang][s.slice(0, 2)] || s.slice(0, 2); }),
     mluvcich_milionu_odhad_atlasu: L.j ? L.j.mlu : null,
-    vitalita_unesco: v >= 0 ? nazevStupne(v) : null,
+    vitalita_unesco: v >= 0 ? nazevStupne(v) + dovetekRozsahu(L.j ? L.j.id : null, i) : null,
     pisma: u.pisma.map(function(k){ return PD.pisma[T.lang][k] || k; }),
     poznamka_atlasu: L.j ? L.j.fakt : null
   };
@@ -7949,7 +7949,7 @@ function postavStrankuVitality(){
     atl.forEach(function(r){
       const b = prvek("button", "vs-jazyk"); b.type = "button";
       const bod = prvek("i", "vs-bod"); bod.style.background = promennaVitality(r.v); b.appendChild(bod);
-      const s = prvek("span"); s.appendChild(prvek("b", null, r.j.n)); s.appendChild(prvek("small", null, nazevStupne(r.v))); b.appendChild(s);
+      const s = prvek("span"); s.appendChild(prvek("b", null, r.j.n)); s.appendChild(prvek("small", null, nazevStupne(r.v) + dovetekRozsahu(r.j.id, BOD_ATLASU[r.j.id]))); b.appendChild(s);
       b.addEventListener("click", function(){ vitOkno.close(); vyber(r.j.id); nahoruKeGlobu(); });
       m.appendChild(b);
     });
@@ -10420,6 +10420,11 @@ function rozsahKarty(id, i){
   return {cast: ROZSAH.vitalitaCast.indexOf(id) >= 0, souhrn: i >= 0 && ROZSAH.souhrnne.indexOf(id) >= 0,
           komentar: i >= 0 ? ROZSAH.komentare[REJSTRIK.g[i]] || "" : ""};
 }
+/* dovětek ke stupni vitality všude, kde se stupeň vypisuje mimo kartu (srovnání, stránka Vitalita, odpovědi AI) */
+function dovetekRozsahu(id, i){
+  const rz = rozsahKarty(id, i);
+  return rz.cast ? zavorka(T.vitCastStitek) : rz.souhrn ? zavorka(T.vitVarietaStitek) : "";
+}
 function jmenoZaznamu(i){ const a = jmenoBodu(i), b = B[i][0]; return a !== b ? a + zavorka(b) : b; }
 const KOD_PISMA = {};
 PISMA_SVETA.forEach(function(p, k){ p.kody.forEach(function(c){ KOD_PISMA[c] = k; }); });
@@ -10913,7 +10918,12 @@ function ukazSrovnani(){
   const va = a.i >= 0 ? vitalitaBodu(a.i) : -1, vb = b.i >= 0 ? vitalitaBodu(b.i) : -1;
   if (va >= 0 || vb >= 0) {
     const oVi = oddil(T.vitalita);
-    [[a, va], [b, vb]].forEach(function(x){ oVi.appendChild(radekSrovnani(x[0], x[1] >= 0 ? T.aes[x[1]][0] : "?")); });
+    [[a, va], [b, vb]].forEach(function(x){ oVi.appendChild(radekSrovnani(x[0], x[1] >= 0 ? T.aes[x[1]][0] + dovetekRozsahu(x[0].j ? x[0].j.id : null, x[0].i) : "?")); });
+    [a, b].forEach(function(L){
+      const rz = rozsahKarty(L.j ? L.j.id : null, L.i);
+      if (rz.cast) oVi.appendChild(prvek("p", "pozn k-rozsah", jmenoL(L) + ": " + T.vitCast));
+      else if (rz.souhrn) oVi.appendChild(prvek("p", "pozn k-rozsah", jmenoL(L) + ": " + t("kartaVarieta", {x: jmenoZaznamu(L.i)})));
+    });
     cisla.push(oVi);
   }
   const pismoL = function(L){ const k = cldrUdaje(L.i, L.j && L.j.id).pisma; return k.length ? nazvyPisem(k) : ""; };

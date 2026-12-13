@@ -436,6 +436,10 @@ ověřuje a jinak spadne. `DALSI_JAZYKY` v prohlížeči je proto jen jazyk str�
 je běžný přechod na jeho adresu** (odkaz v přepínači se `#odkazem`); cs ↔ en a zpět do jazyka stránky se přepíná na místě. Hledání
 v české a anglické verzi tím nezná italské, německé… názvy (jako v artefaktu). Nová data s překlady musí jít přes `doSkriptu` (ne
 `doSkriptuVse`), jinak zůstanou v jádru všechny jazyky.
+**Rozsah vitality i mimo kartu (13. 12. 2026, uživatel po živém testu: srovnání ukazovalo holé „Slovenština: Zranitelný“):** dovětek
+„jen část variet“ / „jedna varieta“ dává `dovetekRozsahu(id, i)` i do srovnání (řádek + poznámka pod ním), do dlaždic ohrožených jazyků
+na stránce Vitalita (aplikace i statická stránka) a do `vitalita_unesco` pro AI. **Nové místo, kde se vypisuje stupeň vitality jazyka
+atlasu, musí dovětek použít také.**
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**

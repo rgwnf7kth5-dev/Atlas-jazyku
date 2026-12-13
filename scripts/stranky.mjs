@@ -424,6 +424,7 @@ ${N.oddily.map(o => `<h2>${escHtml(o.h)}</h2>\n${o.p.map(p => `<p>${escHtml(p)}<
       const tabulka = (radky, sloupce) => `<table class="vs-tab"><thead><tr>${sloupce.map(x => `<th>${escHtml(x)}</th>`).join("")}</tr></thead><tbody>${radky.sort((a, b) => b.n - a.n).map(r => {
         const oh = [1, 2, 3, 4].reduce((a, v) => a + (r.v[v] || 0), 0);
         return `<tr><th>${escHtml(r.nazev)}<span class="vs-skladba" aria-hidden="true">${PORADI.filter(v => r.v[v]).map(v => `<i style="flex-grow:${r.v[v]};background:var(--vit${v < 0 ? "-nic" : "-" + v})"></i>`).join("")}</span></th><td>${cislo(lang, r.n)}</td><td>${cislo(lang, oh)} (${pr(oh, r.n)})</td><td>${cislo(lang, r.v[5] || 0)}</td></tr>`; }).join("")}</tbody></table>`;
+      const dovR = id => { const x = ROZSAH.vitalitaCast.includes(id) ? T.vitCastStitek : ROZSAH.souhrnne.includes(id) ? T.vitVarietaStitek : ""; return x ? (lang === "zh" ? "（" + x + "）" : " (" + x + ")") : ""; };
       const atlasOhr = jazyky.map(j => ({ j, v: j.id in bodJazyka ? vit(bodJazyka[j.id]) : -1 })).filter(r => r.v >= 1 && r.v !== 5)
         .sort((a, b) => (b.v === 6 ? 0.5 : b.v) - (a.v === 6 ? 0.5 : a.v) || a.j[lang].nazev.localeCompare(b.j[lang].nazev, lang));
       const prob = []; for (let i = 0; i < N; i++) if (vit(i) === 6) prob.push(i);
@@ -468,7 +469,7 @@ ${tabulka(oblasti.map((o, k) => ({ nazev: T.makro[glottolog.makro[k]] || glottol
 <p>${escHtml(V.rodinyUvod.split(/(?<=\.) /)[0])}</p>
 ${tabulka([...rodiny.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 15).map(([rn, r]) => { const n = lang === "cs" ? (rodinyCs[rn] || rn) : (rodinyJ[lang] && rodinyJ[lang][rn]) || rn; return { nazev: n.charAt(0).toUpperCase() + n.slice(1), n: r.n, v: r.v }; }), V.rodinySloupce)}
 <h2>${escHtml(V.atlasH)}</h2>
-<ul class="vs-jazyky">${atlasOhr.map(r => `<li>${bod(r.v)}<a href="${adresy[lang][r.j.id]}">${escHtml(r.j[lang].nazev)}</a> <small>${escHtml(nazevSt(r.v))}</small></li>`).join("")}</ul>
+<ul class="vs-jazyky">${atlasOhr.map(r => `<li>${bod(r.v)}<a href="${adresy[lang][r.j.id]}">${escHtml(r.j[lang].nazev)}</a> <small>${escHtml(nazevSt(r.v) + dovR(r.j.id))}</small></li>`).join("")}</ul>
 <h2>${escHtml(V.probouzeneH)}</h2>
 <p>${escHtml(dosadV(V.probouzeneUvod, { n: cislo(lang, prob.length) }).replace(/[^.]*\.$/, "").trim())}</p>
 <ul class="vs-prob">${prob.map(i => `<li><a href="${domov[lang]}#${glottolog.body[i][6]}">${escHtml(jmenoB(i))}</a></li>`).join("")}</ul>
