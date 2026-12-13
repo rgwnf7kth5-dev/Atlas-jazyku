@@ -452,6 +452,14 @@ statická stránka vypisuje státy celé. Nový zkrácený výčet dělat touto 
 původ je sporný, španělské tomate z nahuatlu“ (rajče i italské pomodoro z nahuatlu nejsou), 7 jazyků. (6) U souhrnné karty má údaj Wikidat
 dovětek `mluvciWdVarieta`. Nové texty v it/de/fr/he/zh bez nezávislé kontroly. **Návrh auditu „hledání nad Jazyk dne“ neprovádět bez
 souhlasu** – uživatel 25. 11. chtěl Jazyk dne nahoře.
+**Opravná verze z 13. 12. je na webu** (uživatel: „ostatní opravené věci pusť na web“). **Designové úpravy podle téhož auditu – zatím jen
+na větvi a v náhledu, čekají na souhlas** (blok „ÚPRAVY PODLE KONTROLY DESIGNU“ na konci `styles.css`): Jazyk dne **zůstává nahoře**, ale
+kompaktní (malba 104 px vlevo, výška ~240 místo ~430 px; hledání začíná o 190 px výš); text karty 15,2 px, poznámka o rozsahu 14 px,
+záložky 14 px (do 400 px šířky 12,5 px a šířka podle textu – německé se jinak ořezávaly); klepnutí na souhrnný štítek kartu posune
+k záložkám; výsledky hledání mají nadpisy „S pozdravem a zajímavostí (n)“ / „Záznamy rejstříku (n)“ (`seznamSKartou`, `seznamZaznamy`);
+článek má obsah s odkazy na oddíly (`obsahClanku`, od 4 oddílů) a tlačítko „Na začátek“; telefon: pružná mřížka medailonů, `dvh` pro
+výšku listu, křížek a přepínač vzhledu 44 px. Neuděláno: odkaz z článku na samostatnou stránku (cesty stránek zná jen stranky.mjs),
+přejmenování „Jazyky starověku“, bibliografie jako odkazy. Nové texty v 7 jazycích bez nezávislé kontroly.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**

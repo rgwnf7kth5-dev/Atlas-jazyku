@@ -1135,11 +1135,12 @@ function pridavej(prvni){
       g.sekce = document.createElement("section"); g.sekce.className = "rodina";
       g.sekce.appendChild(nadpis(g.nazev + zavorka(cislo(g.s.length + g.bez.length)), g.barva));
       if (g.s.length) {
+        if (g.bez.length) g.sekce.appendChild(prvek("p", "dalsi s-kartou", t("seznamSKartou", {a: cislo(g.s.length)})));   // proč jsou některé dlaždice bohatší
         const m = document.createElement("div"); m.className = "mrizka";
         g.s.forEach(function(p){ m.appendChild(dlazdice(p.j)); });
         g.sekce.appendChild(m); n += g.s.length;
       }
-      if (g.s.length && g.bez.length) g.sekce.appendChild(prvek("p", "dalsi", t("dalsiJazyky", {a: cislo(g.bez.length)})));
+      if (g.s.length && g.bez.length) g.sekce.appendChild(prvek("p", "dalsi", t("seznamZaznamy", {a: cislo(g.bez.length)})));
       g.m = document.createElement("div"); g.m.className = "mrizka drobne";
       g.sekce.appendChild(g.m); g.od = 0;
       seznam.insertBefore(g.sekce, zarazka);
@@ -3434,7 +3435,13 @@ function otevriKartu(barva, textBarva, novyJazyk){
 }
 function stitek(nazev, hodnota, vit, pozn, cil){   /* cil = název záložky, kterou štítek otevře (štítek je souhrn, podrobnosti jsou v záložce) */
   const d = prvek(cil ? "button" : "div", "stitek");
-  if (cil) { d.type = "button"; d.classList.add("st-odkaz"); d.dataset.cil = cil; d.addEventListener("click", function(){ if (zalozkaPodleNazvu) zalozkaPodleNazvu(cil); }); }
+  if (cil) { d.type = "button"; d.classList.add("st-odkaz"); d.dataset.cil = cil; d.addEventListener("click", function(){
+    if (!zalozkaPodleNazvu) return;
+    zalozkaPodleNazvu(cil);
+    /* podrobnosti začínají pod malbou a pozdravem: po klepnutí na souhrnný údaj kartu posunout k záložkám (kontrola designu 13. 12. 2026) */
+    const z = kartaTelo.querySelector(".zalozky");
+    if (z && !karta.classList.contains("mala")) setTimeout(function(){ karta.scrollTo({top: Math.max(0, z.getBoundingClientRect().top - karta.getBoundingClientRect().top + karta.scrollTop - 8), behavior: bezPohybu.matches ? "auto" : "smooth"}); }, 30);
+  }); }
   d.appendChild(prvek("span", "st-nazev", nazev));
   const h = prvek("span", "st-hodnota");
   if (vit != null) { const t2 = prvek("i", "st-tecka"); t2.style.background = promennaVitality(vit); h.appendChild(t2); }
@@ -4136,6 +4143,28 @@ function nactiPismaCivilizace(c){
   if (!url || document.querySelector('link[data-civ="' + c.id + '"]')) return;
   const l = document.createElement("link"); l.rel = "stylesheet"; l.href = url; l.dataset.civ = c.id; document.head.appendChild(l);
 }
+/* orientace v dlouhém článku: obsah s odkazy na oddíly a tlačítko zpět na začátek (kontrola designu 13. 12. 2026) */
+function obsahClanku(svitek){
+  const telo = svitek.querySelector(".civ-telo"); if (!telo) return;
+  const h = Array.prototype.filter.call(telo.querySelectorAll("h2"), function(x){ return !x.closest(".civ-fakta, .civ-dalsi, .civ-obsah"); });
+  if (h.length >= 4) {
+    const nav = prvek("nav", "civ-obsah"), ol = prvek("ol"); nav.setAttribute("aria-label", T.civObsah);
+    nav.appendChild(prvek("h2", null, T.civObsah));
+    h.forEach(function(x){
+      const li = prvek("li"), a = prvek("a", null, x.textContent); a.tabIndex = 0; a.setAttribute("role", "link");
+      const jdi = function(){ svitek.scrollTo({top: x.getBoundingClientRect().top - svitek.getBoundingClientRect().top + svitek.scrollTop - 74, behavior: bezPohybu.matches ? "auto" : "smooth"}); x.tabIndex = -1; x.focus({preventScroll: true}); };
+      a.addEventListener("click", jdi); a.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); jdi(); } });
+      li.appendChild(a); ol.appendChild(li);
+    });
+    nav.appendChild(ol);
+    const fakta = telo.querySelector(".civ-fakta");
+    if (fakta && fakta.parentNode === telo) telo.insertBefore(nav, fakta.nextSibling); else telo.insertBefore(nav, telo.firstChild);
+  }
+  const nahoru = prvek("button", "civ-nahoru", "↑ " + T.civNahoru); nahoru.type = "button";
+  nahoru.addEventListener("click", function(){ svitek.scrollTo({top: 0, behavior: bezPohybu.matches ? "auto" : "smooth"}); svitek.focus({preventScroll: true}); });
+  svitek.addEventListener("scroll", function(){ nahoru.classList.toggle("videt", svitek.scrollTop > 900); }, {passive: true});
+  svitek._nahoru = nahoru;
+}
 function postavCivilizaci(c){
   const F = STAROVEK_DATA.foto[c.id] || {};
   const svitek = prvek("div", "civ-svitek");
@@ -4150,6 +4179,7 @@ function postavCivilizaci(c){
     dalsi: strankySekce(c.sekce || "starovek"),
     cesty: CESTY
   });
+  obsahClanku(svitek);
   if (!F.zaklad) { const img = svitek.querySelector(".civ-malba img"), cesta = malbaObrazek("civ-" + c.id); if (cesta) cesta.then(function(u){ if (u) img.src = u; }); }
   const x = prvek("button", "civ-zavrit"); x.type = "button"; x.setAttribute("aria-label", T.starovek.zavrit);
   x.innerHTML = '<svg aria-hidden="true"><use href="#i-krizek"/></svg>';
@@ -4158,6 +4188,7 @@ function postavCivilizaci(c){
   zpet.innerHTML = '<svg aria-hidden="true"><use href="#i-zpet"/></svg>'; zpet.appendChild(document.createTextNode(textySekce(c.sekce || "starovek").stitek));
   zpet.addEventListener("click", function(){ civOkno.close(); otevriSekci(c.sekce || "starovek"); });
   civOkno.replaceChildren(x, zpet, svitek);
+  if (svitek._nahoru) civOkno.appendChild(svitek._nahoru);
   svitek.addEventListener("click", function(e){
     const dc = e.target.closest && e.target.closest("[data-civ]");
     if (dc) { otevriCivilizaci(dc.dataset.civ); return; }

@@ -92,6 +92,10 @@
  "areal": "彩色区域是该语言大致的使用范围，并非国界。",
  "aDalsich": "另有{n}个",
  "vycetMene": "收起",
+ "seznamSKartou": "含问候语和简介（{a}）",
+ "seznamZaznamy": "索引条目（{a}）",
+ "civObsah": "目录",
+ "civNahoru": "回到顶部",
  "mluvciWdVarieta": "Wikidata 的数字仅针对条目“{x}”，而非整个语言群。",
  "miliardy": [
   "十亿",

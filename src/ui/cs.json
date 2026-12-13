@@ -54,6 +54,10 @@
  "areal": "Barevná plocha na glóbu je přibližný jazykový areál, ne hranice státu.",
  "aDalsich": "a dalších {n}",
  "vycetMene": "Zobrazit méně",
+ "seznamSKartou": "S pozdravem a zajímavostí ({a})",
+ "seznamZaznamy": "Záznamy rejstříku ({a})",
+ "civObsah": "Obsah",
+ "civNahoru": "Na začátek",
  "mluvciWdVarieta": "Údaj Wikidat patří jen záznamu {x}, ne celé skupině.",
  "miliardy": [
   "miliarda",

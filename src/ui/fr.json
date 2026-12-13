@@ -92,6 +92,10 @@
  "areal": "La surface colorée indique approximativement l’aire où la langue est parlée, et non une frontière nationale.",
  "aDalsich": "et {n} autres",
  "vycetMene": "Afficher moins",
+ "seznamSKartou": "Avec salutation et note ({a})",
+ "seznamZaznamy": "Entrées du répertoire ({a})",
+ "civObsah": "Sommaire",
+ "civNahoru": "Haut de page",
  "mluvciWdVarieta": "Le chiffre de Wikidata ne concerne que l’entrée {x}, pas l’ensemble du groupe.",
  "miliardy": [
   "milliard",
