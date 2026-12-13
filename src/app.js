@@ -645,7 +645,7 @@ function najdiJazykAI(nazev){                   // jazyk atlasu podle jména (i 
 function retez(i){ const u = []; for (let k = i >= 0 ? radek(i)[2] : -1; k >= 0; k = PD.nad[k]) u.unshift(k); return u; }
 function popisJazykaAI(L){
   const i = L.i, r = i >= 0 ? radek(i) : [], u = cldrUdaje(i, L.j ? L.j.id : null), v = i >= 0 ? vitalitaBodu(i) : -1;
-  const staty = i >= 0 ? (r[3] || "").split(" ").filter(Boolean).map(function(s){ return PD.staty[T.lang][s] || s; }) : (L.j ? L.j.zeme.map(function(z){ return STATY_VSE[T.lang][z] || z; }) : []);
+  const staty = L.j ? statyKarty(L.j) : i >= 0 ? (r[3] || "").split(" ").filter(Boolean).map(function(s){ return PD.staty[T.lang][s] || s; }) : [];
   return {
     jazyk: jmenoL(L),
     rodina_cesta: retez(i).map(function(k){ return nazevVetve(k, i >= 0 ? B[i][3] : -1); }).join(" › ") || (L.j ? L.j.rod : null),
@@ -3391,6 +3391,8 @@ function prectiOdkaz(){
 }
 window.addEventListener("hashchange", function(){ ctuOdkaz = true; try { prectiOdkaz(); } finally { ctuOdkaz = false; } });
 window.addEventListener("popstate", function(){          // Zpět na adresu bez výběru: zavřít kartu
+  { const h = decodeURIComponent(location.hash.slice(1)), c = h ? civilizace(h) : null;       // článek, který adrese neodpovídá, se zavře
+    if (civOkno.open && !(c && c.id === civOtevrena)) { civTise = true; civOtevrena = null; civOkno.close(); } }   // civOtevrena hned: událost close přijde až po přečtení adresy
   if (location.hash.length > 1 || !kodVyberu()) return;
   ctuOdkaz = true; try { odznac(); } finally { ctuOdkaz = false; }
 });
@@ -3570,12 +3572,11 @@ function ukazKartu(j){
   if (rz.souhrn) fakt.appendChild(prvek("p", "pozn k-rozsah", t("kartaVarieta", {x: jmenoZaznamu(bodJ)})));
   if (VYMYSLENE.stopy[j.id]) fakt.appendChild(prvek("p", "stopa", "✦ " + VYMYSLENE.stopy[j.id][T.lang]));   // stopa k Bráně („mellon“)
   let kde = null;
-  const jmena = j.zeme.map(nazevZeme);
+  const jmena = statyKarty(j);
   if (jmena.length || j.ob.length) {
     kde = oddil(znakAtlas ? T.kdeZnakuje : T.kdeMluvi);
     const ul = prvek("ul", "staty");
-    jmena.slice(0, 14).forEach(function(z){ ul.appendChild(prvek("li", null, z)); });
-    if (jmena.length > 14) ul.appendChild(prvek("li", "vic", t("aDalsich", {n: jmena.length - 14})));
+    naplnVycet(ul, jmena, 14);
     if (j.ob.length) ul.appendChild(prvek("li", "vic", T.areal));
     kde.appendChild(ul);
   }
@@ -3631,13 +3632,46 @@ function prvek(tag, trida, text){
   if (text != null) e.textContent = text;
   return e;
 }
+/* dlouhý výčet (státy, nářečí, úřední status): prvních `limit` položek a skutečné tlačítko, které ukáže zbytek a zase ho sbalí
+   (audit 13. 12. 2026: „a dalších N“ byl jen text, úplný seznam nebyl dostupný) */
+function naplnVycet(ul, texty, limit){
+  texty.forEach(function(x, k){ const li = prvek("li", null, x); if (k >= limit) { li.hidden = true; li.dataset.navic = "1"; } ul.appendChild(li); });
+  if (texty.length <= limit) return;
+  const li = prvek("li", "vic"), b = prvek("button", "vic-tl", t("aDalsich", {n: cislo(texty.length - limit)}));
+  b.type = "button"; b.setAttribute("aria-expanded", "false");
+  b.addEventListener("click", function(){
+    const o = b.getAttribute("aria-expanded") !== "true";
+    ul.querySelectorAll("li[data-navic]").forEach(function(x){ x.hidden = !o; });
+    b.setAttribute("aria-expanded", o ? "true" : "false");
+    b.textContent = o ? T.vycetMene : t("aDalsich", {n: cislo(texty.length - limit)});
+  });
+  li.appendChild(b); ul.appendChild(li);
+}
+/* státy na kartě jazyka z atlasu: `zeme` (státy vybarvené celé) spojené se státy tečky podle Glottologu – stejný podklad jako
+   samostatná stránka jazyka. Samotné `zeme` je údaj pro kreslení (mandarínština tam má jen Tchaj-wan, Čína je kreslená areálem),
+   proto jako výčet nestačí (audit 13. 12. 2026). Napřed stát, kde leží střed jazyka, pak `zeme`, pak ostatní podle abecedy. */
+const STATY_KARTY = {};
+function statyKarty(j){
+  if (STATY_KARTY[j.id + T.lang]) return STATY_KARTY[j.id + T.lang];
+  const i = BOD_ATLASU[j.id];
+  /* souhrnná karta: tečka je jedna varieta a její státy nejsou státy celé skupiny (kečuánština by přišla o Peru) – jen `zeme` */
+  const kody = i >= 0 && !BEZ_POLOHY[i] && !rozsahKarty(j.id, i).souhrn ? (PD.radky[i][3] || "").split(" ").filter(Boolean) : [];
+  const jmK = function(k){ return PD.staty[T.lang][k] || k; }, ms = PD.mapaStatu || {};
+  const videt = new Set(), ven = [];
+  let doma = null;
+  if (j.stred) { try { for (let k = 0; k < ZEME.length; k++) if (d3.geoContains(ZEME[k], j.stred)) { doma = ZEME[k].properties.name; break; } } catch (e) {} }
+  const kodDoma = doma ? ms[doma] : null;
+  if (doma && (j.zeme.indexOf(doma) >= 0 || (kodDoma && kody.indexOf(kodDoma) >= 0))) { ven.push(nazevZeme(doma)); videt.add(kodDoma || doma); }
+  j.zeme.forEach(function(z){ const k = ms[z] || z; if (!videt.has(k)) { videt.add(k); ven.push(nazevZeme(z)); } });
+  kody.filter(function(k){ return !videt.has(k); }).map(jmK).sort(function(a, b){ return a.localeCompare(b, T.locale); }).forEach(function(x){ ven.push(x); });
+  return (STATY_KARTY[j.id + T.lang] = ven);
+}
 /* nářečí jazyka podle Glottologu (na glóbu nemají vlastní tečku); česky jen tam, kde máme překlad */
 function oddilNareci(i){
   if (!(i >= 0) || !PD.nareci[i]) return null;
   const jmena = PD.nareci[i].split("|").map(function(n){ return T.lang === "cs" && PD.nareciCs[n] ? PD.nareciCs[n] : n; });
   const o = oddil(T.nareci + zavorka(cislo(jmena.length))), ul = prvek("ul", "staty");
-  jmena.slice(0, 24).forEach(function(n){ ul.appendChild(prvek("li", null, n)); });
-  if (jmena.length > 24) ul.appendChild(prvek("li", "vic", t("aDalsich", {n: jmena.length - 24})));
+  naplnVycet(ul, jmena, 24);
   o.appendChild(ul);
   o.appendChild(prvek("p", "pozn", T.nareciPozn));
   if (T.lang !== "en" && !(T.lang === "cs" && jmena.every(function(n, k){ return n !== PD.nareci[i].split("|")[k]; }))) o.appendChild(prvek("p", "pozn", T.nareciJmena));   // jména z Glottologu jsou anglická
@@ -3669,11 +3703,10 @@ function oddilUredni(i, id){
   const polozky = cldrUdaje(i, id).uredni.sort(function(x, y){ return x.slice(2) - y.slice(2) || jmeno(x).localeCompare(jmeno(y), T.locale); });
   if (!polozky.length) return null;
   const o = oddil(T.uredni), ul = prvek("ul", "staty");
-  polozky.slice(0, 16).forEach(function(x){
+  naplnVycet(ul, polozky.map(function(x){
     const stav = T.uredniStav[+x.slice(2)];
-    ul.appendChild(prvek("li", null, jmeno(x) + (stav ? (T.lang === "zh" ? zavorka(stav) : " · " + stav) : "")));
-  });
-  if (polozky.length > 16) ul.appendChild(prvek("li", "vic", t("aDalsich", {n: polozky.length - 16})));
+    return jmeno(x) + (stav ? (T.lang === "zh" ? zavorka(stav) : " · " + stav) : "");
+  }), 16);
   o.appendChild(ul);
   o.appendChild(prvek("p", "pozn", polozky.some(function(x){ const n = +x.slice(2); return n === 2 || n === 3; }) ? T.uredniPozn : T.uredniZdroj));
   if (polozky.some(function(x){ return +x.slice(2) === 4; })) o.appendChild(prvek("p", "pozn", T.uredniZvlastni));
@@ -3686,7 +3719,8 @@ function oddilMluvciAtlas(j, i, znak){
   o.appendChild(prvek("p", null, pocetMluvcich(j.mlu)));
   o.appendChild(prvek("p", "pozn", znak ? T.mluvciAtlasZnak : T.mluvciAtlas));
   const wdm = i >= 0 && Array.isArray(radek(i)[10]) ? radek(i)[10] : null;
-  if (wdm) o.appendChild(prvek("p", "pozn", t(wdm[2] ? (znak ? "mluvciAtlasWdRodiliZnak" : "mluvciAtlasWdRodili") : "mluvciAtlasWd", {n: lidi(wdm[0]), rok: wdm[1] ? zavorka(wdm[1]) : ""})));
+  if (wdm) o.appendChild(prvek("p", "pozn", t(wdm[2] ? (znak ? "mluvciAtlasWdRodiliZnak" : "mluvciAtlasWdRodili") : "mluvciAtlasWd", {n: lidi(wdm[0]), rok: wdm[1] ? zavorka(wdm[1]) : ""})
+    + (rozsahKarty(j.id, i).souhrn ? " " + t("mluvciWdVarieta", {x: jmenoZaznamu(i)}) : "")));   // souhrnná karta: číslo Wikidat patří jedné varietě
   return o;
 }
 function lidi(n){                  /* počet lidí: malá čísla přesně, velká zaokrouhleně, ale ne hrubě */
@@ -3764,8 +3798,7 @@ function ukazKartuBodu(i){
   if (BEZ_POLOHY[i]) { const o = oddil(T.kdeMluviTecka); o.appendChild(prvek("p", null, t("bezDomovaText", {a: jmenoBodu(i)}))); prehled.push(o); }
   if (staty.length) {
     const o = oddil(znak ? T.kdeZnakuje : T.kdeMluviTecka), ul = prvek("ul", "staty");
-    staty.slice(0, 12).forEach(function(k){ ul.appendChild(prvek("li", null, PD.staty[T.lang][k] || k)); });
-    if (staty.length > 12) ul.appendChild(prvek("li", "vic", t("aDalsich", {n: staty.length - 12})));
+    naplnVycet(ul, staty.map(function(k){ return PD.staty[T.lang][k] || k; }), 12);
     o.appendChild(ul); prehled.push(o);
   }
   if (wdm) {
@@ -4148,9 +4181,12 @@ function otevriCivilizaci(id){
   postavCivilizaci(c);
   if (civOkno.showModal) { if (!civOkno.open) civOkno.showModal(); } else civOkno.setAttribute("open", "");
   civOkno.querySelector(".civ-svitek").scrollTop = 0;
-  try { history.replaceState(null, "", location.pathname + location.search + "#" + c.adresa[T.lang]); } catch (e) {}
+  /* otevření článku je krok v historii (Zpět ho zavře); při čtení adresy a v artefaktu se historie jen přepíše */
+  if (decodeURIComponent(location.hash.slice(1)) !== c.adresa[T.lang])
+    try { history[ARTEFAKT || ctuOdkaz ? "replaceState" : "pushState"](null, "", location.pathname + location.search + "#" + c.adresa[T.lang]); obnovOdkazJinam(); } catch (e) {}
 }
-civOkno.addEventListener("close", function(){ civOtevrena = null; zapisOdkaz(); });
+let civTise = false;                       // článek zavírá Zpět / Vpřed v prohlížeči: adresa už sedí, další krok historie se nepřidává
+civOkno.addEventListener("close", function(){ civOtevrena = null; if (civTise) { civTise = false; return; } zapisOdkaz(); });
 civOkno.addEventListener("click", function(e){ if (e.target === civOkno) civOkno.close(); });
 /* dlaždice do seznamu jazyků (nahoře, pod jazykem dne; při hledání jen když hledání sedí) */
 function kartaStarovek(hledane, sekce){
@@ -6488,10 +6524,16 @@ const IK = function(id){ return '<svg aria-hidden="true"><use href="#i-' + id + 
     const ukaz = !!vybrany && !srovnani && !zvlastni && !vymysleny && !karta.hidden;
     if (obal.hidden !== !ukaz) obal.hidden = !ukaz;
   }
-  tl.addEventListener("click", function(){ const o = obal.classList.toggle("otevreno"); tl.setAttribute("aria-expanded", o ? "true" : "false");
+  const rub = $("k-rub");
+  function nastavRub(o){        // sbalený obsah nesmí jít zaostřit klávesnicí ani číst čtečkou (audit 13. 12. 2026)
+    if (!o && rub.contains(document.activeElement)) tl.focus();
+    rub.inert = !o; if (o) rub.removeAttribute("aria-hidden"); else rub.setAttribute("aria-hidden", "true");
+  }
+  nastavRub(false);
+  tl.addEventListener("click", function(){ const o = obal.classList.toggle("otevreno"); tl.setAttribute("aria-expanded", o ? "true" : "false"); nastavRub(o);
     if (o) setTimeout(function(){ obal.scrollIntoView({block: "nearest", behavior: bezPohybu.matches ? "auto" : "smooth"}); }, 380); });
   $("k-rub-vic").addEventListener("click", function(){ const b = $("tl-o-datech"); if (b) b.click(); });
-  new MutationObserver(function(){ obal.classList.remove("otevreno"); tl.setAttribute("aria-expanded", "false"); obnov(); }).observe($("k-telo"), {childList: true});
+  new MutationObserver(function(){ obal.classList.remove("otevreno"); tl.setAttribute("aria-expanded", "false"); nastavRub(false); obnov(); }).observe($("k-telo"), {childList: true});
   new MutationObserver(obnov).observe(karta, {attributes: true, attributeFilter: ["hidden"]});
   setInterval(obnov, 500);
 })();

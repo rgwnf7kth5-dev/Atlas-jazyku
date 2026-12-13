@@ -440,6 +440,18 @@ v české a anglické verzi tím nezná italské, německé… názvy (jako v ar
 „jen část variet“ / „jedna varieta“ dává `dovetekRozsahu(id, i)` i do srovnání (řádek + poznámka pod ním), do dlaždic ohrožených jazyků
 na stránce Vitalita (aplikace i statická stránka) a do `vitalita_unesco` pro AI. **Nové místo, kde se vypisuje stupeň vitality jazyka
 atlasu, musí dovětek použít také.**
+**Kontrola oprav 13. 12. 2026 (druhý externí audit, opravná verze):** (1) **státy na kartě** skládá `statyKarty(j)`: `zeme` + státy tečky
+podle Glottologu (napřed stát, kde leží `stred`), protože `zeme` je údaj pro vybarvení celých států (mandarínština tam má jen Tchaj-wan);
+stejnou množinu má statická stránka (`staty()` ve stranky.mjs) a AI (`popisJazykaAI`). **`zeme` kvůli textu neměnit** – změnilo by to mapu.
+**Souhrnné karty** (`karty-rozsah.json` → `souhrnne`) státy tečky neberou (kečuánština by měla Argentinu, Bolívii a Chile bez Peru) – mají
+jen `zeme`; většina jich `zeme` nemá, výčet států souhrnných karet je otevřený datový úkol (ověřit ručně). (2) **Článek je krok historie**:
+`otevriCivilizaci` volá `pushState`, Zpět článek zavře (`popstate`, příznak `civTise`, `civOtevrena` se nuluje hned – událost `close` je
+opožděná), Vpřed ho otevře. (3) Sbalené zdroje `#k-rub` mají `inert` a `aria-hidden`, fokus se při sbalení vrací na přepínač. (4) **Výčty**
+států, úředního statusu a nářečí: `naplnVycet(ul, texty, limit)` – „a dalších N“ je tlačítko, které zbytek rozbalí a sbalí (`vycetMene`);
+statická stránka vypisuje státy celé. Nový zkrácený výčet dělat touto funkcí. (5) Čaj: v úvodu Cest slov „španělské chocolate, jehož starší
+původ je sporný, španělské tomate z nahuatlu“ (rajče i italské pomodoro z nahuatlu nejsou), 7 jazyků. (6) U souhrnné karty má údaj Wikidat
+dovětek `mluvciWdVarieta`. Nové texty v it/de/fr/he/zh bez nezávislé kontroly. **Návrh auditu „hledání nad Jazyk dne“ neprovádět bez
+souhlasu** – uživatel 25. 11. chtěl Jazyk dne nahoře.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**

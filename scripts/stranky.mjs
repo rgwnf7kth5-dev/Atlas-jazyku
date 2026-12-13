@@ -96,9 +96,11 @@ export function vyrobStranky({ KOREN, WEB, NAHLED, UI, JAZYKY_WEBU, jmenoTecky, 
 
   function staty(j, lang) {
     const i = bodJazyka[j.id];
-    const kody = i >= 0 ? (podrobnosti.radky[i][3] || "").split(" ").filter(Boolean) : [];
-    if (kody.length) return kody.map(k => podrobnosti.staty[lang][k] || k);
-    return (j.zeme || []).map(z => nazvyZemi[lang][z] || z);
+    /* souhrnná karta: tečka je jedna varieta, její státy nejsou státy celé skupiny – jen `zeme` */
+    const kody = i >= 0 && !ROZSAH.souhrnne.includes(j.id) ? (podrobnosti.radky[i][3] || "").split(" ").filter(Boolean) : [];
+    /* státy tečky podle Glottologu a k nim státy z `zeme`, které Glottolog u tečky nemá (stejná množina jako na kartě v aplikaci) */
+    const ms = podrobnosti.mapaStatu || {};
+    return kody.map(k => podrobnosti.staty[lang][k] || k).concat((j.zeme || []).filter(z => !kody.includes(ms[z])).map(z => nazvyZemi[lang][z] || z));
   }
 
   const VEJCE_SVG = '<svg class="vejce" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1.2C6.6 1.2 2.6 10.8 2.6 18.3a9.4 9.4 0 0 0 18.8 0C21.4 10.8 17.4 1.2 12 1.2Z" fill="#F6EBD3" stroke="currentColor" stroke-width="1.1"/><path d="M3.6 14.6l2.1 2 2.1-2 2.1 2 2.1-2 2.1 2 2.1-2 2.1 2 2.1-2" fill="none" stroke="#D23A2B" stroke-width="1.5" stroke-linejoin="round"/><g fill="#D99A12"><circle cx="8.4" cy="8.6" r="1.1"/><circle cx="15.6" cy="8.6" r="1.1"/><circle cx="12" cy="5.4" r=".9"/><circle cx="7.4" cy="22" r="1.1"/><circle cx="12" cy="24.2" r="1.1"/><circle cx="16.6" cy="22" r="1.1"/></g></svg>';   // vajíčko na konci návodu (stejné jako v app.js)
@@ -324,7 +326,7 @@ ${dlazdice(serazene)}`;
       const pozVit = ROZSAH.vitalitaCast.includes(j.id) ? T.vitCastStitek : ROZSAH.souhrnne.includes(j.id) ? T.vitVarietaStitek : "";
       if (r && r[0] >= 0) udaje.push([T.vitalita, (znakovy ? T.aesZnak : T.aes)[r[0]][0] + (pozVit ? (lang === "zh" ? "（" + pozVit + "）" : " (" + pozVit + ")") : "")]);
       const st = staty(j, lang), carka = lang === "zh" ? "、" : ", ", zav = x => lang === "zh" ? "（" + x + "）" : " (" + x + ")";   // čínsky plnošířková interpunkce
-      if (st.length) udaje.push([znakovy ? S.kdeZnakuje : S.kdeMluvi, st.slice(0, 12).join(carka) + (st.length > 12 ? " " + S.aDalsi.replace("{n}", st.length - 12) : "")]);
+      if (st.length) udaje.push([znakovy ? S.kdeZnakuje : S.kdeMluvi, st.join(carka)]);   // celý výčet (audit 13. 12. 2026: zkrácený seznam neměl kde rozbalit)
       const cldr = r && (r[13] || r[14]) ? [r[13], r[14]] : podrobnosti.atlasCldr[j.id] || [];   // písmo a úřední status (CLDR)
       const pisma = cldr[0] ? cldr[0].split(" ").map(k => podrobnosti.pisma[lang][k] || k) : [];
       if (pisma.length) udaje.push([T.pismo, pisma.join(carka).replace(/^./, c => c.toUpperCase())]);

@@ -372,6 +372,9 @@ h1{font-family:var(--pismo-nadpis); font-weight:700; font-size:clamp(1.3rem,2.8v
 .staty{display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; padding:0; list-style:none}
 .staty li{font-size:.76rem; padding:2px 9px; border-radius:999px; background:var(--plocha); border:1px solid var(--linka)}
 .staty li.vic{background:transparent; border-style:dashed; color:var(--text2)}
+.staty li[hidden]{display:none}
+.staty .vic-tl{font:inherit; color:var(--odkaz, var(--akcent)); background:none; border:0; padding:0; margin:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+.staty .vic-tl:focus-visible{outline:2px solid var(--akcent); outline-offset:3px; border-radius:4px}
 .rejstrik-pozn{margin:0 0 11px; font-size:.85rem; line-height:1.5; background:var(--plocha); border:1px dashed var(--linka2); border-radius:14px; padding:10px 12px}
 .odznak{display:inline-block; font-family:var(--pismo-data); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
   padding:3px 9px; border-radius:999px; background:var(--cyan-slabe); border:1px solid var(--cyan-okraj); color:var(--cyan); margin-top:5px}
@@ -2337,6 +2340,6 @@ button.stitek:disabled .st-hodnota{text-decoration:none}
  <dialog class="civ-okno" id="civ-okno" aria-labelledby="civ-nadpis"></dialog>
 </div>
 
-<script src="../js/atlas.e33907a3ea.js"></script>
+<script src="../js/atlas.27eed0920c.js"></script>
 </body>
 </html>
