@@ -1818,3 +1818,6 @@ button.stitek:disabled .st-hodnota{text-decoration:none}
   .kolo,.zavrit,.prepinac{min-width:44px; min-height:44px}
   .scena:not(.rezim-brana) .k-hero:not(.vymysleny) .zavrit{width:44px; height:44px}
 }
+
+/* filtr Největší jazyky: seznam podle pořadí v jednom sloupci */
+.mrizka.drobne.poradi{grid-template-columns:1fr}

@@ -1075,7 +1075,8 @@ function postavPolici(filtr){
   }
   /* bez hledání je police rejstřík: skupiny jsou sbalené řádky, jazyky se ukážou až po rozbalení (uživatel 25. 11. 2026:
      nekonečný proud 8 000 dlaždic „je nepoužitelný“); výsledky hledání a dotazů se dál vypisují rovnou */
-  if (!hledane && !mnozina) { fronta = []; seznam.appendChild(zarazka); zarazka.hidden = true; rejstrikPolice(skupiny); hlidej(); }
+  if (!hledane && !mnozina && nejvetsi) { fronta = []; seznam.appendChild(zarazka); zarazka.hidden = true; poradiPolice(polozky); hlidej(); }   // filtr Největší jazyky: jeden seznam od největšího
+  else if (!hledane && !mnozina) { fronta = []; seznam.appendChild(zarazka); zarazka.hidden = true; rejstrikPolice(skupiny); hlidej(); }
   else { fronta = skupiny; seznam.appendChild(zarazka); pridavej(true); hlidej(); }
 
   if (!polozky.length && !vymNalez && !kartaAIzde) {          // pod nabídkou AI hláška „nic nenalezeno“ jen mátla
@@ -1085,6 +1086,23 @@ function postavPolici(filtr){
   $("pocet").textContent = !polozky.length && kartaAIzde ? "" : t(hledane ? "nalezeno" : "vychoziPocet",   // „Našlo se: 0 jazyků“ vedle odpovědi AI mátlo
     {a: cislo(polozky.length) + " " + tvar(polozky.length, T.jazyk), b: cislo(sPozdravem)});
   if (window.obnovCipy) window.obnovCipy();
+}
+/* filtr Největší jazyky (uživatel 29. 12. 2026: „funguje, ale kde je jejich seznam?“ – sbalené řádky rodin výběr schovávaly):
+   jeden seznam seřazený od největšího, s pořadím a odhadem mluvčích; řazení podle rodin / abecedy / světadílů se tu neuplatní */
+function poradiPolice(polozky){
+  const pocet = function(p){ return p.j ? (p.j.mlu || 0) * 1e6 : mluvcichBodu(p.i); };
+  const r = polozky.map(function(p){ return {p: p, n: pocet(p)}; }).sort(function(a, b){ return b.n - a.n; });
+  const sekce = prvek("section", "rodina"), m = prvek("div", "mrizka drobne poradi");
+  sekce.appendChild(nadpis(t("ovlNejvetsi", {n: nejvetsi}), null));
+  r.forEach(function(x, k){
+    const p = x.p, rod = p.rod >= 0 ? velke(REJSTRIK.rr[p.rod]) : "";
+    const tl = tlacitko((k + 1) + ". " + p.jm, (x.n > 0 ? "≈ " + lidi(Math.round(x.n)) : "") + (rod ? " · " + rod : ""), p.j ? "var(--r-" + p.j.sk + ")" : null, "tecka-jaz");
+    if (p.j) { tl.dataset.id = p.j.id; tl.addEventListener("click", function(){ vyber(p.j.id); }); }
+    else tl.addEventListener("click", function(){ vyberBod(p.i); });
+    m.appendChild(tl);
+  });
+  sekce.appendChild(m); seznam.insertBefore(sekce, zarazka);
+  pripravKlavesnici();
 }
 /* rejstřík police: řádek skupiny (název, počet) → po rozbalení jazyky s pozdravem a tlačítko „Další jazyky (n)“,
    které přidává ostatní jazyky skupiny po 120. Rodiny pod 25 jazyků jsou pohromadě pod „Menší rodiny“.

@@ -472,7 +472,7 @@ na webu od téhož dne, uživatel: „pustit oboje na web“):** v Nastavení se
 `atlas-nejvetsi`). Pořadí `poradiMluvcich()`: u tečky s kartou atlasu odhad karty (`mlu`), jinak vyšší z CLDR `r[8]` a Wikidat `r[10]`;
 vymřelé (stupeň 5) se nepočítají. Skládá se s ostatními filtry v `uplatniFiltry` a `atlasSkryty` (jazyky atlasu bez tečky se měří prahem
 `PRAH_MLUVCICH`, proto u 300 ukáže seznam 303), řádek ve stavovém ostrůvku, `zrusFiltry` ho ruší. **Jen tři pevné hranice** – údaj o mluvčích
-má 1 878 z 7 967 teček, u vyššího N by rozhodovalo, kdo údaj má. Známé meze: souhrnné karty nesou počet celé skupiny na tečce jedné variety,
+má 1 878 z 7 967 teček, u vyššího N by rozhodovalo, kdo údaj má. **Se zapnutým filtrem je police jeden seznam od největšího** (`poradiPolice`: pořadí, název, „≈ odhad mluvčích · rodina“; uživatel 29. 12.: „funguje, ale kde je jejich seznam?“ – sbalené řádky rodin výběr schovávaly); řazení podle rodin / abecedy / světadílů se tu neuplatní, hledání a dotazy fungují jako jinde. Známé meze: souhrnné karty nesou počet celé skupiny na tečce jedné variety,
 filipínština a tagalog jsou v pořadí obě. Texty `nejvetsi…`, `ovlNejvetsi` a věta v návodu (Medailony → Nastavení) v 7 jazycích bez nezávislé kontroly.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
