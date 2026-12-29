@@ -474,6 +474,11 @@ vymřelé (stupeň 5) se nepočítají. Skládá se s ostatními filtry v `uplat
 `PRAH_MLUVCICH`, proto u 300 ukáže seznam 303), řádek ve stavovém ostrůvku, `zrusFiltry` ho ruší. **Jen tři pevné hranice** – údaj o mluvčích
 má 1 878 z 7 967 teček, u vyššího N by rozhodovalo, kdo údaj má. **Se zapnutým filtrem je police jeden seznam od největšího** (`poradiPolice`: pořadí, název, „≈ odhad mluvčích · rodina“; uživatel 29. 12.: „funguje, ale kde je jejich seznam?“ – sbalené řádky rodin výběr schovávaly); řazení podle rodin / abecedy / světadílů se tu neuplatní, hledání a dotazy fungují jako jinde. Známé meze: souhrnné karty nesou počet celé skupiny na tečce jedné variety,
 filipínština a tagalog jsou v pořadí obě. Texty `nejvetsi…`, `ovlNejvetsi` a věta v návodu (Medailony → Nastavení) v 7 jazycích bez nezávislé kontroly.
+**Nezávislá kontrola krátkých textů z 12.–29. 12. 2026 (29. 12., pět kontrolorů, it/de/fr/he/zh, 20 textů na jazyk, 21 oprav):** mj. německé
+a hebrejské znění úvodu Cest slov u čaje mělo anglické tvary slov (check, mate, cipher) – teď španělské chocolate a tomate a slova jazyka čtenáře;
+něm. „Struktur“ (ne „Bau“), čínsky 本图集 (ne 本地图集 = „místní atlas“), 语言活力, 维基数据, hebrejsky ויקינתונים, „דוברי שפת האם“. Tím jsou
+zkontrolované texty `vycetMene`, `mluvciWdVarieta`, `seznam…`, `civObsah`, `civNahoru`, `vitCast`, `kartaVarieta`, `vitDruhy`, `nareciJmena`,
+`pribuzniProc`, `nejvetsi…`, `ovlNejvetsi` a věta návodu o Nastavení.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**
