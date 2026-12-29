@@ -466,9 +466,9 @@ nářečí a vojvodinská rusínština, polesština, latgalština, algherská ka
 (`build.mjs`, hned po načtení `podrobnosti`), takže tečka, karta, srovnání, AI, statická stránka i počty na stránce Vitalita říkají totéž;
 dovětek „jen část variet“ zanikl. Karta v oddílu vitality vysvětlí odchylku od Glottologu (`vitCast`) a ukáže původní záznam zdroje.
 Je to vědomá odchylka od zdroje – další jazyk přidat do `vitalitaCast` jen tehdy, když komentář AES jmenuje pouze dílčí variety.
-Nový text `vitCast` v 7 jazycích bez nezávislé kontroly.
+Nový text `vitCast` v 7 jazycích bez nezávislé kontroly. Na webu od 29. 12. 2026.
 **Filtr „Největší jazyky“ (29. 12. 2026, podnět čtenáře e-mailem: glóbus je tak hustý, že se dnešní velké jazyky špatně procházejí;
-zatím jen na větvi a v náhledu, čeká na souhlas):** v Nastavení segment Všechny / 50 / 100 / 300 (`data-nejvetsi`, `nastavNejvetsi`,
+na webu od téhož dne, uživatel: „pustit oboje na web“):** v Nastavení segment Všechny / 50 / 100 / 300 (`data-nejvetsi`, `nastavNejvetsi`,
 `atlas-nejvetsi`). Pořadí `poradiMluvcich()`: u tečky s kartou atlasu odhad karty (`mlu`), jinak vyšší z CLDR `r[8]` a Wikidat `r[10]`;
 vymřelé (stupeň 5) se nepočítají. Skládá se s ostatními filtry v `uplatniFiltry` a `atlasSkryty` (jazyky atlasu bez tečky se měří prahem
 `PRAH_MLUVCICH`, proto u 300 ukáže seznam 303), řádek ve stavovém ostrůvku, `zrusFiltry` ho ruší. **Jen tři pevné hranice** – údaj o mluvčích
