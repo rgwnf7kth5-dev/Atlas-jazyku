@@ -467,6 +467,13 @@ nářečí a vojvodinská rusínština, polesština, latgalština, algherská ka
 dovětek „jen část variet“ zanikl. Karta v oddílu vitality vysvětlí odchylku od Glottologu (`vitCast`) a ukáže původní záznam zdroje.
 Je to vědomá odchylka od zdroje – další jazyk přidat do `vitalitaCast` jen tehdy, když komentář AES jmenuje pouze dílčí variety.
 Nový text `vitCast` v 7 jazycích bez nezávislé kontroly.
+**Filtr „Největší jazyky“ (29. 12. 2026, podnět čtenáře e-mailem: glóbus je tak hustý, že se dnešní velké jazyky špatně procházejí;
+zatím jen na větvi a v náhledu, čeká na souhlas):** v Nastavení segment Všechny / 50 / 100 / 300 (`data-nejvetsi`, `nastavNejvetsi`,
+`atlas-nejvetsi`). Pořadí `poradiMluvcich()`: u tečky s kartou atlasu odhad karty (`mlu`), jinak vyšší z CLDR `r[8]` a Wikidat `r[10]`;
+vymřelé (stupeň 5) se nepočítají. Skládá se s ostatními filtry v `uplatniFiltry` a `atlasSkryty` (jazyky atlasu bez tečky se měří prahem
+`PRAH_MLUVCICH`, proto u 300 ukáže seznam 303), řádek ve stavovém ostrůvku, `zrusFiltry` ho ruší. **Jen tři pevné hranice** – údaj o mluvčích
+má 1 878 z 7 967 teček, u vyššího N by rozhodovalo, kdo údaj má. Známé meze: souhrnné karty nesou počet celé skupiny na tečce jedné variety,
+filipínština a tagalog jsou v pořadí obě. Texty `nejvetsi…`, `ovlNejvetsi` a věta v návodu (Medailony → Nastavení) v 7 jazycích bez nezávislé kontroly.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**

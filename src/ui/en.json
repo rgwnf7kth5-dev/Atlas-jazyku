@@ -235,6 +235,8 @@
  "znakoveBez": "No sign languages",
  "znakoveJen": "Sign only",
  "znakovePopis": "Sign languages are the natural languages of Deaf communities, using handshape and movement, facial expression and posture. There is no single universal sign language: many countries have their own, some several, and their boundaries do not coincide with national borders.",
+ "nejvetsiSkupina": "Largest languages",
+ "nejvetsiPopis": "Only the languages with the most speakers. The ranking rests on estimates (the atlas, CLDR, Wikidata) that exist for only about a quarter of languages, so it is approximate near the cut-off. Extinct languages are not counted.",
  "znakovyCo": "What is a sign language",
  "znakovyVysvetleni": "A sign language is a full natural language in the visual-gestural modality: it uses handshape and movement, facial expression and body movement. It is used mainly by Deaf people and their families. It is not a spoken language rendered in signs – it has its own vocabulary and grammar.",
  "aesZnak": [
@@ -568,7 +570,7 @@
      "Family tree shows the fan-shaped tree of a language family: with a language selected, its family, otherwise the family chosen in the menu at the top. Drag to move, use the wheel or two fingers to zoom, click a branch to focus on it and click a language to select it. The Circular overview button offers another view of all families at once: the width of a segment is the number of languages; click a segment or a row of the list to go deeper, and click the centre of the circle to go back up. Families with fewer than 25 languages are under Smaller families; isolates, sign and artificial languages and pidgins under Outside families. Back to the tree or Open the family tree returns to the fan.",
      "Vitality opens a page on language endangerment: the number of languages in each degree of the UNESCO scale, the breakdown by world region and by the fifteen largest language families (with a link to the family tree), endangered languages in the atlas, awakening languages, and the method with sources. From there you can colour the globe and the family tree by vitality – the tree then shows which branches of a family are endangered or extinct – and tick which degrees stay visible (a filter). While the colours are on, a key sits below the globe; click it to open the page again. The page also opens from a link on the language card and from the address #vitality.",
      "Maps opens an overview of all colour maps with previews: script, vitality and 24 typological features from WALS. Choosing a map closes the window and colours the globe.",
-     "Settings: automatic rotation, language names and sign languages (all, none or only these).",
+     "Settings: automatic rotation, language names and sign languages (all, none or only these). Largest languages: only the 50, 100 or 300 languages with the highest estimated number of speakers.",
      "Zoom in and out (+ and −) and the Whole world button sit discreetly at the top right of the globe, below the help question mark; on a phone, pinch with two fingers to zoom."
     ]
    },
@@ -1025,6 +1027,7 @@
  "ovlZnakJen": "Sign languages only",
  "ovlZnakBez": "Without sign languages",
  "ovlVitalita": "Vitality: {n} of {z} levels",
+ "ovlNejvetsi": "{n} largest languages",
  "ovlPocet": "{n} of {z}",
  "ovlZrusitFiltr": "Clear filter",
  "ovlZrusit": "Clear highlight",

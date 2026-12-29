@@ -162,8 +162,33 @@ function barvit(){ return barvitVitalitu || typVlastnost >= 0; }   // tečky v b
 let vitalitaZap = false;                 // tlačítko „Vitalita“ v liště (pamatuje se, atlas-barvy-vitality)
 function promennaVitality(v){ return "var(--" + (v < 0 ? "vit-nic" : "vit-" + v) + ")"; }
 function vitalitaBodu(i){ const v = radek(i)[0]; return v == null ? -1 : v; }
+/* největší jazyky (29. 12. 2026, podnět čtenáře: glóbus je tak hustý, že se dnešní velké jazyky špatně hledají): volba 50 / 100 / 300
+   v Nastavení nechá jen tečky s nejvyšším odhadem mluvčích. Odhad: u jazyka atlasu údaj karty, jinak vyšší z CLDR a Wikidat;
+   vymřelé jazyky se nepočítají. Údaj má jen asi čtvrtina teček, proto jen tři pevné hranice – u vyšších by rozhodovalo, kdo údaj má. */
+const NEJVETSI_VOLBY = [0, 50, 100, 300];
+let nejvetsi = 0, PORADI_MLUVCICH = null, PRAH_MLUVCICH = null;
+function mluvcichBodu(i){
+  const id = B[i][5], r = radek(i);
+  if (r[0] === 5) return 0;
+  if (id && PODLE_ID[id] && PODLE_ID[id].mlu > 0) return PODLE_ID[id].mlu * 1e6;
+  return Math.max(r[8] > 0 ? r[8] : 0, Array.isArray(r[10]) ? r[10][0] || 0 : 0);
+}
+function poradiMluvcich(){
+  if (PORADI_MLUVCICH) return PORADI_MLUVCICH;
+  const m = new Float64Array(POCET_B), idx = [];
+  for (let i = 0; i < POCET_B; i++) { m[i] = mluvcichBodu(i); if (m[i] > 0) idx.push(i); }
+  idx.sort(function(a, b){ return m[b] - m[a] || a - b; });
+  PORADI_MLUVCICH = new Uint16Array(POCET_B).fill(65535);
+  idx.forEach(function(i, k){ PORADI_MLUVCICH[i] = k; });
+  PRAH_MLUVCICH = {};
+  NEJVETSI_VOLBY.forEach(function(n){ if (n) PRAH_MLUVCICH[n] = idx.length >= n ? m[idx[n - 1]] : 0; });
+  return PORADI_MLUVCICH;
+}
 function atlasSkryty(j){
   const i = BOD_ATLASU[j.id];
+  if (nejvetsi) {                           // jazyk atlasu bez tečky (srbština, chorvatština, hmongština) se měří stejnou hranicí
+    if (i >= 0 ? poradiMluvcich()[i] >= nejvetsi : !(j.mlu * 1e6 >= (poradiMluvcich(), PRAH_MLUVCICH[nejvetsi]))) return true;
+  }
   if (!povoleneStupne.has(i >= 0 ? vitalitaBodu(i) : -1)) return true;
   return rezimZnak === "bez" ? jeZnakovyJazyk(j) : rezimZnak === "jen" ? !jeZnakovyJazyk(j) : false;
 }
@@ -2862,9 +2887,10 @@ function zadnyNahodny(){
 const tlZnak = Array.prototype.slice.call(document.querySelectorAll(".segment [data-znak]"));
 function uplatniFiltry(start){
   povolenych = 0;
+  const por = nejvetsi ? poradiMluvcich() : null;
   for (let i = 0; i < POCET_B; i++) {
     const znak = rezimZnak === "bez" ? ZNAKOVY[i] : rezimZnak === "jen" ? 1 - ZNAKOVY[i] : 0;
-    skryty[i] = znak || !povoleneStupne.has(vitalitaBodu(i)) ? 1 : 0;
+    skryty[i] = znak || !povoleneStupne.has(vitalitaBodu(i)) || (por && por[i] >= nejvetsi) ? 1 : 0;
     if (!skryty[i]) povolenych++;
   }
   if (vybrany) {                            /* vybraný jazyk, který filtr schoval, se odznačí */
@@ -2894,6 +2920,16 @@ function nastavZnakove(rezim, ulozit){
   uplatniFiltry(!ulozit);
 }
 tlZnak.forEach(function(b){ b.addEventListener("click", function(){ nastavZnakove(b.dataset.znak, true); }); });
+const tlNejvetsi = Array.prototype.slice.call(document.querySelectorAll(".segment [data-nejvetsi]"));
+function oznacNejvetsi(){ tlNejvetsi.forEach(function(b){ b.setAttribute("aria-pressed", +b.dataset.nejvetsi === nejvetsi ? "true" : "false"); }); }
+function nastavNejvetsi(n, ulozit){
+  nejvetsi = NEJVETSI_VOLBY.indexOf(+n) >= 0 ? +n : 0;
+  oznacNejvetsi();
+  if (ulozit) { try { if (nejvetsi) localStorage.setItem("atlas-nejvetsi", nejvetsi); else localStorage.removeItem("atlas-nejvetsi"); } catch (e) {} }
+  obnovOdznakZobrazeni();
+  uplatniFiltry(!ulozit);
+}
+tlNejvetsi.forEach(function(b){ b.addEventListener("click", function(){ nastavNejvetsi(b.dataset.nejvetsi, true); }); });
 
 /* ---------- stránka Vitalita (medailon pod glóbem, 27. 9. 2026): stupně UNESCO s počty a filtrem, oblasti světa,
    ohrožené jazyky atlasu, probouzené jazyky, metodika a zdroje. Filtr stupňů byl dřív podstránkou panelu Zobrazení. ---------- */
@@ -3081,7 +3117,7 @@ vitOkno.addEventListener("click", function(e){ if (e.target === vitOkno) vitOkno
 /* panel „Nastavení“ nad medailony: otáčení, jména, znakové jazyky */
 const panelZob = $("panel-zobrazeni"), tlZob = $("tl-zobrazeni"), pzHlavni = $("pz-hlavni");
 function obnovOdznakZobrazeni(){
-  const n = rezimZnak !== "vse" ? 1 : 0;
+  const n = (rezimZnak !== "vse" ? 1 : 0) + (nejvetsi ? 1 : 0);
   $("zobrazeni-pocet").hidden = !n; $("zobrazeni-pocet").textContent = n;
   $("tl-zobrazeni").setAttribute("aria-label", n ? T.zobrazeni + ", " + t("filtryZapnute", {n: n}) : T.zobrazeni);
 }
@@ -3349,8 +3385,8 @@ function zapisOdkaz(){
 }
 let ctuOdkaz = false;
 function zrusFiltry(){                    /* odkaz na jazyk, který filtr schovává: filtry pryč */
-  rezimZnak = "vse"; povoleneStupne = new Set(VSECHNY_STUPNE);
-  try { localStorage.removeItem("atlas-znakove"); localStorage.removeItem("atlas-vitalita"); } catch (e) {}
+  rezimZnak = "vse"; povoleneStupne = new Set(VSECHNY_STUPNE); nejvetsi = 0; oznacNejvetsi(); obnovOdznakZobrazeni();
+  try { localStorage.removeItem("atlas-znakove"); localStorage.removeItem("atlas-vitalita"); localStorage.removeItem("atlas-nejvetsi"); } catch (e) {}
   tlZnak.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.znak === "vse" ? "true" : "false"); });
   obnovVitalituPanel(); uplatniFiltry(false);
 }
@@ -4458,6 +4494,8 @@ odkazJinam.addEventListener("click", function(e){
   if (bv === "1") nastavBarvyVitality(true, true);
   rezimZnak = ["vse", "bez", "jen"].indexOf(z) >= 0 ? z : "vse";
   tlZnak.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.znak === rezimZnak ? "true" : "false"); });
+  let nj = 0; try { nj = +localStorage.getItem("atlas-nejvetsi") || 0; } catch (e) {}
+  nejvetsi = NEJVETSI_VOLBY.indexOf(nj) >= 0 ? nj : 0; oznacNejvetsi();
   nastavVitalitu(Array.isArray(v) && v.length ? v : VSECHNY_STUPNE, true);
 })();
 nastavRazeni(razeni); prelozStranku(); postavPolici("");
@@ -6287,11 +6325,12 @@ const IK = function(id){ return '<svg aria-hidden="true"><use href="#i-' + id + 
   function stav(){
     const r = [];
     const filtrStupne = povoleneStupne.size < VSECHNY_STUPNE.length;
-    if (rezimZnak !== "vse" || filtrStupne) {
+    if (rezimZnak !== "vse" || filtrStupne || nejvetsi) {
       const casti = [];
+      if (nejvetsi) casti.push(t("ovlNejvetsi", {n: nejvetsi}));
       if (rezimZnak === "jen") casti.push(T.ovlZnakJen); else if (rezimZnak === "bez") casti.push(T.ovlZnakBez);
       if (filtrStupne) casti.push(t("ovlVitalita", {n: povoleneStupne.size, z: VSECHNY_STUPNE.length}));
-      r.push({k: "f" + rezimZnak + Array.from(povoleneStupne).join(""), ikona: "nastaveni", text: casti.join(" · "),
+      r.push({k: "f" + rezimZnak + nejvetsi + Array.from(povoleneStupne).join(""), ikona: "nastaveni", text: casti.join(" · "),
         maly: t("ovlPocet", {n: cislo(povolenych), z: cislo(POCET_B)}),
         tl: [{text: T.ovlZrusitFiltr, krizek: true, akce: function(){ zrusFiltry(); }}]});
     }

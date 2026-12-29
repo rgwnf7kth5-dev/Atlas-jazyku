@@ -121,6 +121,16 @@
       </div>
       <small class="volba-pozn" id="p-znakove" data-t="znakovePopis">{{znakovePopis}}</small>
      </div>
+     <div class="volba-oddil">
+      <p class="volba-nadpis"><svg aria-hidden="true"><use href="#i-jmena"/></svg><b data-t="nejvetsiSkupina">{{nejvetsiSkupina}}</b></p>
+      <div class="segment" role="group" aria-label="{{nejvetsiSkupina}}" aria-describedby="p-nejvetsi" data-t-aria-label="nejvetsiSkupina">
+       <button type="button" data-nejvetsi="0" aria-pressed="true" data-t="znakoveVse">{{znakoveVse}}</button>
+       <button type="button" data-nejvetsi="50" aria-pressed="false">50</button>
+       <button type="button" data-nejvetsi="100" aria-pressed="false">100</button>
+       <button type="button" data-nejvetsi="300" aria-pressed="false">300</button>
+      </div>
+      <small class="volba-pozn" id="p-nejvetsi" data-t="nejvetsiPopis">{{nejvetsiPopis}}</small>
+     </div>
     </div>
    </div>
    <button class="tl-napoveda sklo" id="tl-napoveda" type="button" aria-expanded="false" aria-controls="napoveda" aria-label="{{napoveda}}" data-t-aria-label="napoveda">?</button>

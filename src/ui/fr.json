@@ -280,6 +280,8 @@
  "znakoveBez": "Sans les langues des signes",
  "znakoveJen": "Langues des signes seules",
  "znakovePopis": "Les langues des signes sont les langues naturelles des communautés sourdes ; elles s’appuient sur la configuration et le mouvement des mains, l’expression du visage et la posture. Il n’existe pas de langue des signes universelle unique : de nombreux pays ont la leur, certains en ont plusieurs, et leurs limites ne coïncident pas avec les frontières nationales.",
+ "nejvetsiSkupina": "Langues les plus parlées",
+ "nejvetsiPopis": "Uniquement les langues comptant le plus de locuteurs. Le classement repose sur des estimations (atlas, CLDR, Wikidata) qui n’existent que pour un quart des langues environ ; il est donc approximatif près du seuil. Les langues éteintes ne sont pas comptées.",
  "znakovyCo": "Qu’est-ce qu’une langue des signes",
  "znakovyVysvetleni": "Une langue des signes est une langue naturelle à part entière, de modalité visuo-gestuelle : elle s’appuie sur la configuration et le mouvement des mains, l’expression du visage et les mouvements du corps. Elle est pratiquée surtout par les personnes sourdes et leur famille. Ce n’est pas une langue orale transposée en signes – elle possède son propre vocabulaire et sa propre grammaire.",
  "aesZnak": [
@@ -618,7 +620,7 @@
      "Arbre généalogique affiche l’arbre en éventail d’une famille de langues : si une langue est sélectionnée, celui de sa famille, sinon celui de la famille choisie dans le menu en haut. Faites glisser pour déplacer, utilisez la molette ou deux doigts pour zoomer, cliquez sur une branche pour la centrer et sur une langue pour la sélectionner. Le bouton Vue circulaire offre une autre vue de toutes les familles à la fois : la largeur d’un segment correspond au nombre de langues ; cliquez sur un segment ou sur une ligne de la liste pour descendre d’un niveau, et sur le centre du cercle pour remonter. Les familles de moins de 25 langues figurent sous Petites familles ; les isolats, les langues des signes, les langues artificielles et les pidgins sous Hors familles. Retour à l’arbre ou Ouvrir l’arbre généalogique ramène à l’éventail.",
      "Vitalité ouvre une page consacrée à la menace qui pèse sur les langues : le nombre de langues à chaque degré de l’échelle de l’UNESCO, la répartition par région du monde et par les quinze plus grandes familles de langues (avec un lien vers l’arbre généalogique), les langues menacées de l’atlas, les langues en réveil, ainsi que la méthode et les sources. De là, vous pouvez colorer le globe et l’arbre généalogique selon la vitalité – l’arbre montre alors quelles branches d’une famille sont menacées ou éteintes – et cocher les degrés qui restent visibles (un filtre). Tant que les couleurs sont activées, une légende se trouve sous le globe ; cliquez dessus pour rouvrir la page. La page s’ouvre aussi depuis un lien de la fiche de la langue et à l’adresse #vitality.",
      "Cartes ouvre un aperçu de toutes les cartes en couleurs avec leurs vignettes : écriture, vitalité et 24 traits typologiques du WALS. Le choix d’une carte ferme la fenêtre et colore le globe.",
-     "Réglages : rotation automatique, noms des langues et langues des signes (toutes, aucune ou seulement celles-ci).",
+     "Réglages : rotation automatique, noms des langues et langues des signes (toutes, aucune ou seulement celles-ci). Langues les plus parlées : uniquement les 50, 100 ou 300 langues ayant le plus grand nombre estimé de locuteurs.",
      "Le zoom avant et arrière (+ et −) et le bouton Monde entier se trouvent discrètement en haut à droite du globe, sous le point d’interrogation de l’aide ; sur un téléphone, on zoome en pinçant à deux doigts."
     ]
    },
@@ -1131,6 +1133,7 @@
  "ovlZnakJen": "Langues des signes seules",
  "ovlZnakBez": "Sans les langues des signes",
  "ovlVitalita": "Vitalité : {n} niveaux sur {z}",
+ "ovlNejvetsi": "Les {n} langues les plus parlées",
  "ovlPocet": "{n} sur {z}",
  "ovlZrusitFiltr": "Supprimer le filtre",
  "ovlZrusit": "Supprimer la mise en évidence",

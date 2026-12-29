@@ -270,6 +270,8 @@
  "znakoveBez": "Ohne Gebärdensprachen",
  "znakoveJen": "Nur Gebärdensprachen",
  "znakovePopis": "Gebärdensprachen sind die natürlichen Sprachen von Gehörlosengemeinschaften; sie nutzen Handform und Bewegung, Mimik und Körperhaltung. Eine einzige universelle Gebärdensprache gibt es nicht: Viele Länder haben ihre eigene, manche mehrere, und ihre Grenzen decken sich nicht mit den Staatsgrenzen.",
+ "nejvetsiSkupina": "Größte Sprachen",
+ "nejvetsiPopis": "Nur die Sprachen mit den meisten Sprechern. Die Rangfolge beruht auf Schätzungen (Atlas, CLDR, Wikidata), die nur für etwa ein Viertel der Sprachen vorliegen; nahe der Grenze ist sie daher ungefähr. Ausgestorbene Sprachen werden nicht gezählt.",
  "znakovyCo": "Was ist eine Gebärdensprache",
  "znakovyVysvetleni": "Eine Gebärdensprache ist eine vollwertige natürliche Sprache in der visuell-gestischen Modalität: Sie nutzt Handform und Bewegung, Mimik und Körperbewegung. Verwendet wird sie vor allem von Gehörlosen und ihren Familien. Sie ist keine in Gebärden übertragene Lautsprache – sie hat einen eigenen Wortschatz und eine eigene Grammatik.",
  "aesZnak": [
@@ -608,7 +610,7 @@
      "Stammbaum zeigt den fächerförmigen Baum einer Sprachfamilie: bei ausgewählter Sprache deren Familie, sonst die im Menü oben gewählte Familie. Ziehen verschiebt, Mausrad oder zwei Finger zoomen, ein Klick auf einen Zweig stellt ihn in den Mittelpunkt, ein Klick auf eine Sprache wählt sie aus. Die Schaltfläche Kreisübersicht bietet eine andere Ansicht aller Familien zugleich: Die Breite eines Segments entspricht der Zahl der Sprachen; ein Klick auf ein Segment oder eine Zeile der Liste führt tiefer, ein Klick auf die Kreismitte wieder nach oben. Familien mit weniger als 25 Sprachen stehen unter Kleinere Familien; isolierte Sprachen, Gebärdensprachen, künstliche Sprachen und Pidgins unter Außerhalb von Familien. Zurück zum Baum oder Stammbaum öffnen führt zum Fächer zurück.",
      "Vitalität öffnet eine Seite zur Gefährdung von Sprachen: die Zahl der Sprachen auf jeder Stufe der UNESCO-Skala, die Aufschlüsselung nach Weltregion und nach den fünfzehn größten Sprachfamilien (mit Link zum Stammbaum), bedrohte Sprachen im Atlas, wiedererweckte Sprachen sowie die Methode mit Quellen. Von dort aus lassen sich Globus und Stammbaum nach Vitalität einfärben – der Baum zeigt dann, welche Zweige einer Familie bedroht oder ausgestorben sind –, und man kann ankreuzen, welche Stufen sichtbar bleiben (ein Filter). Solange die Farben eingeschaltet sind, steht unter dem Globus eine Legende; ein Klick darauf öffnet die Seite erneut. Die Seite öffnet sich auch über einen Link im Steckbrief der Sprache und über die Adresse #vitality.",
      "Karten öffnet eine Übersicht aller Farbkarten mit Vorschaubildern: Schrift, Vitalität und 24 typologische Merkmale aus WALS. Die Wahl einer Karte schließt das Fenster und färbt den Globus ein.",
-     "Einstellungen: automatische Drehung, Namen der Sprachen und Gebärdensprachen (alle, keine oder nur diese).",
+     "Einstellungen: automatische Drehung, Namen der Sprachen und Gebärdensprachen (alle, keine oder nur diese). Größte Sprachen: nur die 50, 100 oder 300 Sprachen mit der höchsten geschätzten Sprecherzahl.",
      "Vergrößern und Verkleinern (+ und −) sowie die Schaltfläche Ganze Welt befinden sich unauffällig oben rechts am Globus unter dem Fragezeichen der Hilfe; auf dem Smartphone wird mit zwei Fingern gezoomt."
     ]
    },
@@ -1121,6 +1123,7 @@
  "ovlZnakJen": "Nur Gebärdensprachen",
  "ovlZnakBez": "Ohne Gebärdensprachen",
  "ovlVitalita": "Vitalität: {n} von {z} Stufen",
+ "ovlNejvetsi": "Die {n} größten Sprachen",
  "ovlPocet": "{n} von {z}",
  "ovlZrusitFiltr": "Filter aufheben",
  "ovlZrusit": "Hervorhebung aufheben",
