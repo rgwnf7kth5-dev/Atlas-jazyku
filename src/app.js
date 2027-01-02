@@ -101,11 +101,14 @@ JAZYKY.forEach(function(j){
   j.zeme.forEach(function(z){ (V_ZEMI[z] = V_ZEMI[z] || []).push(j); });
 });
 /* texty jazyků v aktuálním jazyce rozhraní; hledat jde oběma jazyky */
+/* jiná běžná jména jazyků atlasu (jednoslovná, bez diakritiky): hledání i otázky („Where is Mandarin spoken?“) */
+const DOTAZ_ALIASY_JAZYKU = {zh: ["mandarin", "mandarinstina", "mandarino", "mandarinisch", "putonghua", "guoyu"], fa: ["farsi"],
+  el: ["novorectina"], my: ["myanmar"], nl: ["holandstina", "flemish", "vlamstina"], fil: ["pilipino"], ro: ["moldovan", "moldavstina"]};
 function prelozData(){
   JAZYKY.forEach(function(j){
     const p = j.t[T.lang];
     j.n = p.n; j.prep = p.prep; j.rod = p.rod; j.fakt = p.fakt; j.pis = p.pis || j.pis0;
-    j.hledat = bezDiakritiky([j.t.cs.n, j.t.en.n, j.dom, j.pis, j.prep, j.rod].concat(DALSI_JAZYKY.map(function(l){ return j.t[l].n; }))
+    j.hledat = bezDiakritiky([j.t.cs.n, j.t.en.n, j.dom, j.pis, j.prep, j.rod].concat(DALSI_JAZYKY.map(function(l){ return j.t[l].n; }), DOTAZ_ALIASY_JAZYKU[j.id] || [])
       .concat(j.zeme.map(function(z){ return STATY_VSE.cs[z] + " " + STATY_VSE.en[z] + DALSI_JAZYKY.map(function(l){ return " " + (STATY_VSE[l][z] || ""); }).join(""); })).join(" "));
   });
   REJSTRIK.rr = REJSTRIK.r[T.lang];
@@ -152,6 +155,8 @@ const ZNAKOVY = new Uint8Array(POCET_B);
 REJSTRIK.zn.forEach(function(i){ ZNAKOVY[i] = 1; });
 const skryty = new Uint8Array(POCET_B);   // tečka, kterou filtr schovává
 let rezimZnak = "vse", povolenych = POCET_B;
+/* tečky s polohou: esperanto, interlingua a interslovanština jsou v rejstříku, ale na glóbu ne (audit 2. 1. 2027: 7 964, ne 7 967) */
+function naGlobu(){ let n = 0; for (let i = 0; i < POCET_B; i++) if (!BEZ_POLOHY[i]) n++; return n; }
 function jeZnakovyJazyk(j){ const i = BOD_ATLASU[j.id]; return i >= 0 && ZNAKOVY[i] === 1; }
 /* vitalita: 0–5 = šest stupňů UNESCO (bezpečný … vymřelý), 6 = probouzený, -1 = bez údaje */
 const VSECHNY_STUPNE = [0, 1, 2, 3, 4, 5, 6, -1], OHROZENE = [1, 2, 3, 4];
@@ -429,7 +434,9 @@ function shodaSlova1(q, n){
     return q === n || (b.length >= 3 && a === b);
   }
   const s = n.replace(/[aeiouy]$/, "");     // jen jedna koncová samohláska: Romania ≠ Romance, Turkey ≠ turkické
-  if (s.length >= 4) return q.indexOf(s) === 0 && q.length <= s.length + 4;
+  /* kmen musí tvořit aspoň 60 % slova dotazu: „Mandarin“ ani „Mandinka“ nejsou tvar slova Mande (audit 2. 1. 2027 –
+     hledání vydávalo mandarínštinu za západoafrickou rodinu); skloňování („slovanských“, „Brazílii“) se vejde */
+  if (s.length >= 4) return q.indexOf(s) === 0 && q.length <= s.length + 4 && s.length * 5 >= q.length * 3;
   return q === n || (n.length >= 4 && q.indexOf(s) === 0 && q.length <= n.length + 1);   // krátké názvy (Taa, Čad) jen celé: „tam“ ≠ Taa
 }
 function shodaNazvu(slova, nazev){              // všechna podstatná slova názvu musí v dotazu být
@@ -457,7 +464,7 @@ function pripravDotazy(){
   /* jazyky atlasu: jméno česky i anglicky a české příslovce (italština → italsky, němčina → německy) */
   const jazyky = JAZYKY.map(function(j){
     const cs = bezDiakritiky(j.t.cs.n), prisl = cs === "nemcina" ? "nemecky" : /stina$/.test(cs) ? cs.replace(/stina$/, "sky") : /ctina$/.test(cs) ? cs.replace(/ctina$/, "cky") : null;
-    return {j: j, jmena: [j.t.cs.n, j.t.en.n].concat(DALSI_JAZYKY.map(function(l){ return j.t[l].n; })), prisl: prisl};
+    return {j: j, jmena: [j.t.cs.n, j.t.en.n].concat(DALSI_JAZYKY.map(function(l){ return j.t[l].n; }), DOTAZ_ALIASY_JAZYKU[j.id] || []), prisl: prisl};
   });
   return (DOTAZ_IX = {uzly: uzly, zeme: zeme, jazyky: jazyky});
 }
@@ -600,6 +607,7 @@ function provedDotaz(d){
   else if (d.typ === "eu") { if (d.staty) ukazSkupinu(-1, d.body, true); else spustEU(); }
   else if (d.typ === "skupina") ukazSkupinu(d.u, d.body);
   else if (d.typ === "jazyk") vyber(d.j.id);
+  else if (d.typ === "presne") { if (d.p.j) vyber(d.p.j.id); else vyberBod(d.p.i); }
   else if (d.typ === "srovnani") { vyber(d.a.id); cekaNaDruhy = jazykZVyberu(); dokonciSrovnani(jazykAtlasu(d.b.id)); }
   if (!desktop.matches && window.scrollY > 40) window.scrollTo({top: 0, behavior: bezPohybu.matches ? "auto" : "smooth"});
 }
@@ -1025,18 +1033,34 @@ function postavPolici(filtr){
     polozky.push({i: i, jm: jmenoBodu(i), rod: B[i][3], mm: B[i][4]});
   }
   const razic = new Intl.Collator(T.locale);
-  polozky.sort(function(a, b){ return razic.compare(a.jm, b.jm); });
+  /* hledání: napřed jazyk, jehož název je hledané slovo, pak názvy, které jím začínají nebo ho obsahují jako slovo, pak ostatní názvy
+     a nakonec shody jen přes rodinu, stát nebo nářečí (audit 2. 1. 2027: „German“ byl až sedmý za afrikánštinou a bavorštinou) */
+  if (hledane) polozky.forEach(function(p){
+    const jm = p.j ? [p.j.t.cs.n, p.j.t.en.n].concat(DALSI_JAZYKY.map(function(l){ return p.j.t[l].n; }), DOTAZ_ALIASY_JAZYKU[p.j.id] || []) : [p.jm, B[p.i][0]];
+    let sk = 3;
+    jm.forEach(function(n){
+      n = bezDiakritiky(n || "").trim(); if (!n) return;
+      const cast = n.replace(/\s*\(.*$/, "");                     // „Čínština (mandarínská)“ → čínština
+      const x = n === hledane || cast === hledane ? 0 : n.indexOf(hledane) === 0 || n.split(/[\s()\-–,]+/).indexOf(hledane) >= 0 ? 1 : n.indexOf(hledane) >= 0 ? 2 : 3;
+      if (x < sk) sk = x;
+    });
+    p.sk = sk;
+  });
+  polozky.sort(function(a, b){ return (a.sk || 0) - (b.sk || 0) || razic.compare(a.jm, b.jm); });
+  const presne = hledane ? polozky.filter(function(p){ return p.sk === 0; }).sort(function(a, b){ return (a.j ? 0 : 1) - (b.j ? 0 : 1); })[0] : null;
+  if (presne && !dotazAkce) dotazAkce = {typ: "presne", p: presne};       // Enter otevře jazyk, jehož název se hledá
   const podle = new Map();
   polozky.forEach(function(p){
     const k = razeni === "abeceda" ? pismeno(p.jm) : razeni === "svetadil" ? p.mm : p.rod;
     if (!podle.has(k)) podle.set(k, {klic: k, s: [], bez: []});
     const g = podle.get(k);
+    if (hledane && (g.sk == null || p.sk < g.sk)) g.sk = p.sk;
     (p.j ? g.s : g.bez).push(p);
     if (p.j && !g.barva) g.barva = "var(--r-" + p.j.sk + ")";
   });
   let skupiny = Array.from(podle.values());
   if (razeni === "abeceda") {
-    skupiny.sort(function(a, b){ return (a.klic === "#") - (b.klic === "#"); });
+    skupiny.sort(function(a, b){ return (hledane ? (a.sk || 0) - (b.sk || 0) : 0) || (a.klic === "#") - (b.klic === "#"); });
     skupiny.forEach(function(g){ g.nazev = g.klic; g.barva = null; });
   } else {
     const izolat = REJSTRIK.r.en.findIndex(function(r){ return /^isolate/.test(r); }),
@@ -1046,7 +1070,7 @@ function postavPolici(filtr){
     /* napřed rodina a světadíl jazyka, ve kterém čtenář stránku čte (čeština i angličtina: indoevropská, Eurasie) */
     const domov = PODLE_ID[T.lang] ? (razeni === "svetadil" ? OBLAST_ATLASU[T.lang] : RODINA_ATLASU[T.lang]) : null;
     const doma = function(g){ return g.klic === domov ? 0 : 1; };
-    skupiny.sort(function(a, b){ return nakonec(a) - nakonec(b) || doma(a) - doma(b) || (b.s.length + b.bez.length) - (a.s.length + a.bez.length); });
+    skupiny.sort(function(a, b){ return (hledane ? (a.sk || 0) - (b.sk || 0) : 0) || nakonec(a) - nakonec(b) || doma(a) - doma(b) || (b.s.length + b.bez.length) - (a.s.length + a.bez.length); });
     skupiny.forEach(function(g){
       if (razeni === "svetadil") { g.nazev = (g.klic >= 0 && REJSTRIK.mm[g.klic]) || T.svetadilOstatni; g.barva = null; }
       else g.nazev = g.klic === izolat ? T.izolovane : g.klic === znakove ? T.znakoveSkupina : g.klic >= 0 ? velke(REJSTRIK.rr[g.klic]) : T.nezarazene;
@@ -2909,7 +2933,7 @@ function uplatniFiltry(start){
   for (let i = 0; i < POCET_B; i++) {
     const znak = rezimZnak === "bez" ? ZNAKOVY[i] : rezimZnak === "jen" ? 1 - ZNAKOVY[i] : 0;
     skryty[i] = znak || !povoleneStupne.has(vitalitaBodu(i)) || (por && por[i] >= nejvetsi) ? 1 : 0;
-    if (!skryty[i]) povolenych++;
+    if (!skryty[i] && !BEZ_POLOHY[i]) povolenych++;
   }
   if (vybrany) {                            /* vybraný jazyk, který filtr schoval, se odznačí */
     const i = vybrany.typ === "atlas" ? BOD_ATLASU[vybrany.id] : vybrany.i;
@@ -3041,8 +3065,10 @@ function postavStrankuVitality(){
   telo.appendChild(prvek("p", "od-uvod", vlozDoTextu(V.uvod, {n: cislo(POCET_B)})));
   /* čtyři hlavní čísla */
   const cisla = prvek("div", "vs-cisla");
-  [[POCTY_STUPNU[0] || 0, V.cislaBezpecne, 0], [ohr, V.cislaOhrozene, 3], [POCTY_STUPNU[5] || 0, V.cislaVymrele, 5], [POCTY_STUPNU[6] || 0, V.cislaProbouzene, 6]].forEach(function(c){
-    const d = prvek("div", "vs-cislo"); d.style.setProperty("--vs-barva", promennaVitality(c[2]));
+  [[POCTY_STUPNU[0] || 0, V.cislaBezpecne, 0], [ohr, V.cislaOhrozene, 3], [POCTY_STUPNU[5] || 0, V.cislaVymrele, 5], [POCTY_STUPNU[6] || 0, V.cislaProbouzene, 6],
+   [POCET_B - (POCTY_STUPNU[0] || 0) - ohr - (POCTY_STUPNU[5] || 0) - (POCTY_STUPNU[6] || 0), (/^[a-zà-ž]/.test(V.cislaBezpecne) ? T.vitalitaBezUdaje.charAt(0).toLowerCase() + T.vitalitaBezUdaje.slice(1) : T.vitalitaBezUdaje), -1]].forEach(function(c){   // součet pěti čísel = všechny jazyky (audit 2. 1. 2027)
+    if (c[2] < 0 && !c[0]) return;
+    const d = prvek("div", "vs-cislo"); d.style.setProperty("--vs-barva", c[2] < 0 ? "var(--vit-nic)" : promennaVitality(c[2]));
     d.appendChild(prvek("b", null, cislo(c[0]))); d.appendChild(prvek("span", null, c[1])); d.appendChild(prvek("small", null, procenta(c[0], POCET_B)));
     cisla.appendChild(d);
   });
@@ -3717,6 +3743,8 @@ function statyKarty(j){
   const i = BOD_ATLASU[j.id];
   /* souhrnná karta: tečka je jedna varieta a její státy nejsou státy celé skupiny (kečuánština by přišla o Peru) – jen `zeme` */
   const kody = i >= 0 && !BEZ_POLOHY[i] && !rozsahKarty(j.id, i).souhrn ? (PD.radky[i][3] || "").split(" ").filter(Boolean) : [];
+  /* Glottolog u tečky neuvádí každý stát, kde je jazyk celostátně úřední (mandarínština a Singapur, audit 2. 1. 2027) – doplnit z CLDR */
+  if (i >= 0 && !BEZ_POLOHY[i] && !rozsahKarty(j.id, i).souhrn) (PD.radky[i][14] || "").split(" ").forEach(function(x){ if (x && /[124]$/.test(x) && kody.indexOf(x.slice(0, 2)) < 0) kody.push(x.slice(0, 2)); });
   const jmK = function(k){ return PD.staty[T.lang][k] || k; }, ms = PD.mapaStatu || {};
   const videt = new Set(), ven = [];
   let doma = null;
@@ -6349,7 +6377,7 @@ const IK = function(id){ return '<svg aria-hidden="true"><use href="#i-' + id + 
       if (rezimZnak === "jen") casti.push(T.ovlZnakJen); else if (rezimZnak === "bez") casti.push(T.ovlZnakBez);
       if (filtrStupne) casti.push(t("ovlVitalita", {n: povoleneStupne.size, z: VSECHNY_STUPNE.length}));
       r.push({k: "f" + rezimZnak + nejvetsi + Array.from(povoleneStupne).join(""), ikona: "nastaveni", text: casti.join(" · "),
-        maly: t("ovlPocet", {n: cislo(povolenych), z: cislo(POCET_B)}),
+        maly: t("ovlPocet", {n: cislo(povolenych), z: cislo(naGlobu())}),
         tl: [{text: T.ovlZrusitFiltr, krizek: true, akce: function(){ zrusFiltry(); }}]});
     }
     if (dotazSkupina && !vybrany && !srovnani) {

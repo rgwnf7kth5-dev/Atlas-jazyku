@@ -1,0 +1,7 @@
+{
+ "_": "Opravy písem z CLDR (glottocode → kódy ISO 15924, nejběžnější první, a důvod). Build je použije místo CLDR.",
+ "mand1415": {
+  "pisma": "Hans Hant",
+  "duvod": "CLDR vede tradiční znaky u čínštiny jen jako vedlejší písmo; na Tchaj-wanu jsou úředním písmem (Ministry of Education, ROC), zjednodušené znaky platí v pevninské Číně a Singapuru."
+ }
+}

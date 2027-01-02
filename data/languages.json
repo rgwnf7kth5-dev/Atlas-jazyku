@@ -4068,43 +4068,43 @@
    "nazev": "Čínština (mandarínská)",
    "vyslovnost": "ni-chao",
    "rodina": "sinotibetská",
-   "fakt": "Čínské znaky zpravidla odpovídají morfémům (slabikám), nikoli hláskám. Ke čtení novin je potřeba znát přibližně tři tisíce znaků."
+   "fakt": "Většina čínských znaků zapisuje jednu slabiku a zpravidla odpovídá jednomu morfému, tedy nejmenší významové jednotce jazyka. Ke čtení běžných novin je potřeba znát dva až tři tisíce znaků."
   },
   "en": {
    "nazev": "Mandarin Chinese",
    "vyslovnost": "nee how",
    "rodina": "Sino-Tibetan",
-   "fakt": "Chinese characters generally represent morphemes (syllables), not sounds. Reading a newspaper requires about three thousand characters."
+   "fakt": "Most Chinese characters write one syllable and usually correspond to one morpheme, the smallest meaningful unit of a language. Reading an ordinary newspaper requires two to three thousand characters."
   },
   "it": {
    "nazev": "Cinese mandarino",
    "vyslovnost": "ni hau",
    "rodina": "sino-tibetana",
-   "fakt": "I caratteri cinesi rappresentano in genere morfemi (sillabe), non suoni. Per leggere un giornale occorrono circa tremila caratteri."
+   "fakt": "La maggior parte dei caratteri cinesi rappresenta una sillaba e di norma corrisponde a un morfema, cioè alla più piccola unità dotata di significato. Per leggere un normale giornale occorre conoscere dai due ai tremila caratteri."
   },
   "de": {
    "nazev": "Chinesisch (Mandarin)",
    "vyslovnost": "ni hau",
    "rodina": "sino-tibetisch",
-   "fakt": "Chinesische Schriftzeichen stehen in der Regel für Morpheme (Silben), nicht für Laute. Zum Lesen einer Zeitung braucht man etwa dreitausend Zeichen."
+   "fakt": "Die meisten chinesischen Schriftzeichen stehen für eine Silbe und in der Regel für ein Morphem, die kleinste bedeutungstragende Einheit. Für eine gewöhnliche Zeitung muss man zwei- bis dreitausend Zeichen kennen."
   },
   "fr": {
    "nazev": "Chinois mandarin",
    "vyslovnost": "ni hao",
    "rodina": "Sino-tibétaine",
-   "fakt": "Les caractères chinois représentent en général des morphèmes (syllabes), non des sons. Lire un journal exige environ trois mille caractères."
+   "fakt": "La plupart des caractères chinois notent une syllabe et correspondent en général à un morphème, c’est-à-dire à la plus petite unité porteuse de sens. Pour lire un journal ordinaire, il faut connaître deux à trois mille caractères."
   },
   "he": {
    "nazev": "סינית מנדרינית",
    "vyslovnost": "ני האו",
    "rodina": "סינו-טיבטית",
-   "fakt": "הסימנים הסיניים מייצגים בדרך כלל מורפמות (הברות), ולא הגאים. כדי לקרוא עיתון צריך להכיר כשלושת אלפים סימנים."
+   "fakt": "רוב הסימנים הסיניים מייצגים הברה אחת, ובדרך כלל מקבילים למורפמה אחת – יחידת המשמעות הקטנה ביותר בשפה. כדי לקרוא עיתון רגיל יש להכיר אלפיים עד שלושת אלפים סימנים."
   },
   "zh": {
    "nazev": "官话（普通话）",
    "vyslovnost": "nǐ hǎo",
    "rodina": "汉藏语系",
-   "fakt": "汉字一般表示语素（音节），而非语音。阅读报纸约需掌握3000个汉字。"
+   "fakt": "大多数汉字记录一个音节，通常对应一个语素，即语言中最小的有意义单位。阅读普通报纸需要认识两三千个汉字。"
   }
  },
  {

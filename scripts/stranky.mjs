@@ -98,6 +98,8 @@ export function vyrobStranky({ KOREN, WEB, NAHLED, UI, JAZYKY_WEBU, jmenoTecky, 
     const i = bodJazyka[j.id];
     /* souhrnná karta: tečka je jedna varieta, její státy nejsou státy celé skupiny – jen `zeme` */
     const kody = i >= 0 && !ROZSAH.souhrnne.includes(j.id) ? (podrobnosti.radky[i][3] || "").split(" ").filter(Boolean) : [];
+    /* i státy, kde je jazyk celostátně úřední (CLDR) a Glottolog je u tečky nemá – stejně jako statyKarty v aplikaci */
+    if (i >= 0 && !ROZSAH.souhrnne.includes(j.id)) (podrobnosti.radky[i][14] || "").split(" ").forEach(x => { if (x && /[124]$/.test(x) && !kody.includes(x.slice(0, 2))) kody.push(x.slice(0, 2)); });
     /* státy tečky podle Glottologu a k nim státy z `zeme`, které Glottolog u tečky nemá (stejná množina jako na kartě v aplikaci) */
     const ms = podrobnosti.mapaStatu || {};
     return kody.map(k => podrobnosti.staty[lang][k] || k).concat((j.zeme || []).filter(z => !kody.includes(ms[z])).map(z => nazvyZemi[lang][z] || z));
@@ -436,7 +438,7 @@ ${N.oddily.map(o => `<h2>${escHtml(o.h)}</h2>\n${o.p.map(p => `<p>${escHtml(p)}<
       const obsahV = `<style>
 :root{--vit-0:#2F7FC1;--vit-1:#d07c00;--vit-2:#b35200;--vit-3:#932900;--vit-4:#6f0000;--vit-5:#4A4E5C;--vit-6:#23A862;--vit-nic:#A3AAB8}
 @media (prefers-color-scheme:dark){:root{--vit-0:#4EA3F2;--vit-1:#ffcc81;--vit-2:#ffa55b;--vit-3:#ef7e3c;--vit-4:#dc5426;--vit-5:#B8BFD0;--vit-6:#21AE70;--vit-nic:#5E6C8E}}
-.vs-cisla{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 10px}
+.vs-cisla{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:18px 0 10px}
 .vs-cislo{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--linka);border-top:4px solid var(--c);border-radius:12px;background:var(--karta)}
 .vs-cislo b{font:600 1.7rem/1.05 var(--nadpis)} .vs-cislo span{font-size:.85rem;color:var(--text2)}
 .vs-bod{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
@@ -458,8 +460,9 @@ ${N.oddily.map(o => `<h2>${escHtml(o.h)}</h2>\n${o.p.map(p => `<p>${escHtml(p)}<
 <div class="text">
 <h1>${escHtml(V.nadpis)}</h1>
 <p class="uvod">${escHtml(dosadV(V.uvod, { n: cislo(lang, N) }))}</p>
-<div class="vs-cisla">${[[pocty[0] || 0, V.cislaBezpecne, 0], [ohr, V.cislaOhrozene, 3], [pocty[5] || 0, V.cislaVymrele, 5], [pocty[6] || 0, V.cislaProbouzene, 6]].map(c =>
-  `<div class="vs-cislo" style="--c:var(--vit-${c[2]})"><b>${cislo(lang, c[0])}</b><span>${escHtml(c[1])}</span><span>${pr(c[0], N)}</span></div>`).join("")}</div>
+<div class="vs-cisla">${[[pocty[0] || 0, V.cislaBezpecne, 0], [ohr, V.cislaOhrozene, 3], [pocty[5] || 0, V.cislaVymrele, 5], [pocty[6] || 0, V.cislaProbouzene, 6],
+  [N - (pocty[0] || 0) - ohr - (pocty[5] || 0) - (pocty[6] || 0), (/^[a-zà-ž]/.test(V.cislaBezpecne) ? T.vitalitaBezUdaje.charAt(0).toLowerCase() + T.vitalitaBezUdaje.slice(1) : T.vitalitaBezUdaje), "nic"]].filter(c => c[2] !== "nic" || c[0]).map(c =>
+  `<div class="vs-cislo" style="--c:var(--vit-${c[2]}, #9AA0AE)"><b>${cislo(lang, c[0])}</b><span>${escHtml(c[1])}</span><span>${pr(c[0], N)}</span></div>`).join("")}</div>
 <p>${escHtml(dosadV(V.souhrn, { n: cislo(lang, ohr), p: pr(ohr, N) }))}</p>
 <p><a class="tl" href="${domov[lang]}#${lang === "cs" ? "vitalita" : "vitality"}">${escHtml(S.globus)}</a></p>
 <h2>${escHtml(V.stupneH)}</h2>

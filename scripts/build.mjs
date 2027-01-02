@@ -28,6 +28,19 @@ const podrobnosti = json("data/podrobnosti.json");
     for (const [st, o] of Object.entries(staty)) { if (o.stav == null) m.delete(st); else m.set(st, String(o.stav)); }
     r[14] = Array.from(m, ([st, v]) => st + v).join(" ");
   } }
+/* opravy písem (data/pisma-opravy.json) a běžné anglické názvy států místo úředních tvarů ISO („Taiwan, Province of China“,
+   „People's Republic of China“ – audit 2. 1. 2027: na jedné kartě stálo Taiwan i Taiwan, Province of China) */
+{ const op = json("data/pisma-opravy.json"), kde = new Map(glottolog.body.map((b, i) => [b[6], i]));
+  for (const [k, o] of Object.entries(op)) {
+    if (k.startsWith("_")) continue;
+    if (!kde.has(k)) throw new Error("data/pisma-opravy.json: tečka " + k + " v rejstříku není");
+    podrobnosti.radky[kde.get(k)][13] = o.pisma;
+  }
+  const BEZNE_EN = { CN: "China", TW: "Taiwan", IR: "Iran", LA: "Laos", RU: "Russia", SY: "Syria", MD: "Moldova", TZ: "Tanzania", FM: "Micronesia",
+    MK: "North Macedonia", BN: "Brunei", VA: "Vatican City", GM: "Gambia", CI: "Côte d’Ivoire", CZ: "Czechia", US: "United States", TR: "Turkey",
+    MO: "Macau", VG: "British Virgin Islands", VI: "U.S. Virgin Islands" };
+  for (const [k, v] of Object.entries(BEZNE_EN)) { if (!podrobnosti.staty.en[k]) throw new Error("BEZNE_EN: stát " + k + " v datech není"); podrobnosti.staty.en[k] = v; }
+}
 /* vitalita jazyka jako celku (13. 12. 2026, uživatel: slovenština jako „zranitelná“ je nepřijatelná): u karet z vitalitaCast vede Glottolog
    horší stupeň jen kvůli menším varietám zařazeným pod týž záznam (východoslovenská nářečí, latgalština, polesština, algherská katalánština).
    Jazyk jako celek je bezpečný – tečka, karta, srovnání i počty na stránce Vitalita proto mají stupeň 0; karta to vysvětlí a ukáže podklad. */

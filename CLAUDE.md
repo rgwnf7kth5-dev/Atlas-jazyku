@@ -479,6 +479,21 @@ a hebrejské znění úvodu Cest slov u čaje mělo anglické tvary slov (check,
 něm. „Struktur“ (ne „Bau“), čínsky 本图集 (ne 本地图集 = „místní atlas“), 语言活力, 维基数据, hebrejsky ויקינתונים, „דוברי שפת האם“. Tím jsou
 zkontrolované texty `vycetMene`, `mluvciWdVarieta`, `seznam…`, `civObsah`, `civNahoru`, `vitCast`, `kartaVarieta`, `vitDruhy`, `nareciJmena`,
 `pribuzniProc`, `nejvetsi…`, `ovlNejvetsi` a věta návodu o Nastavení.
+**Třetí externí audit (2. 1. 2027; první opravná verze zatím jen na větvi a v náhledu, čeká na souhlas):** (1) **Hledání:** `shodaSlova1` –
+kmen musí tvořit aspoň 60 % slova dotazu („Mandarin“ a „Mandinka“ se dřív vydávaly za rodinu Mande); `DOTAZ_ALIASY_JAZYKU` (jiná běžná jména
+jazyků atlasu: mandarin, farsi…; jdou do pravidel i textového hledání – definovat **před** `prelozData`); výsledky textového hledání se řadí
+podle shody názvu (`p.sk`: 0 přesný název, 1 začátek / celé slovo, 2 část názvu, 3 jen rodina, stát, nářečí), skupina s nejlepší shodou první
+a **Enter otevře jazyk s přesně hledaným názvem** (`dotazAkce.typ === "presne"`). **Zkušební sada `node nastroje/testy/hledani.cjs`** (37 dotazů,
+5 jazyků; po změně pravidel hledání spustit). (2) **Počty:** tečky s polohou počítá `naGlobu()` (7 964; esperanto, interlingua a interslovanština
+polohu nemají) – počítadlo „v záběru“ a stavový ostrůvek; validace hlídá čísla 7 9xx a 16x v textech rozhraní proti datům; návod: přehled má
+163 jazyků (český znakový jazyk stránku nemá). Věty „všech 7 967 jazyků … na glóbu“ zůstaly (jsou to jazyky rejstříku). (3) **Vitalita:** páté
+hlavní číslo „bez údaje“ (aplikace i statická stránka), součet dává všechny jazyky. (4) **Státy na kartě** (`statyKarty`, `staty()` ve stranky.mjs):
+k státům Glottologu i státy, kde je jazyk úřední podle CLDR (stupeň 1, 2, 4) – mandarínština tak má Singapur; souhrnné karty dál jen `zeme`.
+(5) **`data/pisma-opravy.json`** (glottocode → písma; mandarínština `Hans Hant`) a **`BEZNE_EN`** v build.mjs (běžné anglické názvy států místo
+úředních tvarů ISO: Taiwan, China, Iran, Russia…; Palestina ponechána). (6) Zajímavost mandarínštiny: znak = slabika, zpravidla morfém; 2–3 tisíce
+znaků (7 jazyků, nezávisle zkontrolováno). **Neprovedeno, čeká na rozhodnutí uživatele:** hledání nad Jazyk dne (uživatel 25. 11. chtěl Jazyk dne
+nahoře), přejmenování „Kde se mluví“, rodilí × všichni mluvčí, anglické popisky („Understood“ aj.), stránka českého znakového jazyka, úvodní
+věta pod názvem, kompaktní přepínač jazyků na telefonu, španělská verze, stránky rodin / států / srovnání, rozdělení app.js.
 **Z auditu zbývá:** úřední status z CLDR projít soustavně (ne jen dva případy).
 **Přestavba karty (12. 12. 2026, uživatel na návrh: „OK“; na webu od téhož dne, uživatel: „ano, proveď vše“):** karta jazyka z atlasu
 i karta tečky mají stejné čtyři záložky **Přehled** (zajímavost, putování, civilizace, kde se mluví, u tečky ukázka textu) · **Užívání**

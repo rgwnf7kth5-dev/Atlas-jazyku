@@ -258,5 +258,19 @@ for (const [l, ui] of [["cs", uiCs], ["en", uiEn], ...Object.entries(uiDalsi)]) 
 
 for (const v of varovani) console.log("upozornění: " + v);
 for (const c of chyby) console.log("CHYBA: " + c);
+/* počty v textech rozhraní musí odpovídat datům (audit 2. 1. 2027: návod sliboval 164 jazyků na stránce, která jich má 163):
+   7 9xx = jazyky rejstříku, položky seznamu nebo tečky s polohou; 16x = jazyky atlasu nebo jazyky se samostatnou stránkou */
+{ const N = glottolog.body.length, bezPolohy = Object.values(json("data/polohy-opravy.json")).filter(o => o && typeof o === "object" && "poloha" in o && o.poloha === null).length;
+  const sTeckou = new Set(glottolog.body.map(b => b[5]).filter(Boolean));
+  const velke = new Set([N, N - bezPolohy, N + jazyky.filter(j => !sTeckou.has(j.id)).length]);
+  const male = new Set([jazyky.length, jazyky.filter(j => !/znakov/i.test(j.cs.nazev)).length]);
+  const projdi = (o, kde, f) => { if (typeof o === "string") f(o, kde); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) projdi(v, kde + "." + k, f); };
+  for (const l of ["cs", "en"].concat(DALSI)) projdi(json("src/ui/" + l + ".json"), l, (t, kde) => {
+    for (const m of t.matchAll(/(?<![\d.,])(\d{1,3}(?:[\s\u00a0\u202f.,’']\d{3})+|\d{3,4})(?![\d])/g)) {
+      const n = Number(m[1].replace(/\D/g, ""));
+      if (n >= 7900 && n <= 7999 && !velke.has(n)) chyby.push(`src/ui/${kde}: počet ${m[1]} neodpovídá datům (${[...velke].join(", ")})`);
+      if (n >= 160 && n <= 169 && !male.has(n)) varovani.push(`src/ui/${kde}: počet ${m[1]} neodpovídá počtu jazyků atlasu (${[...male].join(", ")})`);
+    }
+  }); }
 console.log(`${jazyky.length} jazyků v atlasu, ${glottolog.body.length} v rejstříku, ${propojene.size} propojených · ${chyby.length} chyb, ${varovani.length} upozornění`);
 process.exit(chyby.length ? 1 : 0);
