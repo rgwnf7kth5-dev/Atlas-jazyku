@@ -479,7 +479,7 @@ a hebrejské znění úvodu Cest slov u čaje mělo anglické tvary slov (check,
 něm. „Struktur“ (ne „Bau“), čínsky 本图集 (ne 本地图集 = „místní atlas“), 语言活力, 维基数据, hebrejsky ויקינתונים, „דוברי שפת האם“. Tím jsou
 zkontrolované texty `vycetMene`, `mluvciWdVarieta`, `seznam…`, `civObsah`, `civNahoru`, `vitCast`, `kartaVarieta`, `vitDruhy`, `nareciJmena`,
 `pribuzniProc`, `nejvetsi…`, `ovlNejvetsi` a věta návodu o Nastavení.
-**Třetí externí audit (2. 1. 2027; první opravná verze zatím jen na větvi a v náhledu, čeká na souhlas):** (1) **Hledání:** `shodaSlova1` –
+**Třetí externí audit (2. 1. 2027; první opravná verze na webu od 2. 1. 2027, uživatel: „pustit opravy na web“):** (1) **Hledání:** `shodaSlova1` –
 kmen musí tvořit aspoň 60 % slova dotazu („Mandarin“ a „Mandinka“ se dřív vydávaly za rodinu Mande); `DOTAZ_ALIASY_JAZYKU` (jiná běžná jména
 jazyků atlasu: mandarin, farsi…; jdou do pravidel i textového hledání – definovat **před** `prelozData`); výsledky textového hledání se řadí
 podle shody názvu (`p.sk`: 0 přesný název, 1 začátek / celé slovo, 2 část názvu, 3 jen rodina, stát, nářečí), skupina s nejlepší shodou první
